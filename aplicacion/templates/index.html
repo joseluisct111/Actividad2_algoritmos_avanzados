@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Actividad 2 Diseño Algoritmos Avanzado</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='estilos.css') }}">
+
+    <script src="{{ url_for('static', filename='funciones.js') }}"
+            defer></script>
+
+</head>
+
+<body>
+
+    <main>
+
+        <!-- CABECERA DE LA APLICACION -->
+
+        <header>
+
+            <h1>Actividad 2 Diseño Algoritmos Avanzado</h1>
+
+            <p>Jose Luis Rodriguez Rodriguez</p>
+
+            <p>
+                Planificación multiobjetivo de rutas de drones
+                en entornos urbanos.
+            </p>
+
+        </header>
+
+
+        <!-- CONFIGURACION DE LA EJECUCION -->
+
+        <form id="configuracion" class="panel">
+
+            <div class="bloque-configuracion">
+
+                <h3>Seleccionar instancia</h3>
+
+                <select id="instancia" name="instancia">
+
+                    {% for instancia in instancias %}
+
+                    <option value="{{ instancia }}">
+                        {{ instancia }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- SELECCION DE ALGORITMOS -->
+
+            <div class="bloque-configuracion">
+
+                <h3>Algoritmos</h3>
+
+                <label>
+
+                    <input type="checkbox"
+                           name="algoritmo"
+                           value="exact_bb"
+                           checked>
+
+                    Branch-and-Bound
+
+                </label>
+
+                <label>
+
+                    <input type="checkbox"
+                           name="algoritmo"
+                           value="geo_heuristic"
+                           checked>
+
+                    Heurística geométrica
+
+                </label>
+
+                <label>
+
+                    <input type="checkbox"
+                           name="algoritmo"
+                           value="metaheuristic"
+                           checked>
+
+                    Metaheurística
+
+                </label>
+
+            </div>
+
+
+            <!-- NUMERO DE REPLICAS -->
+
+            <div class="bloque-configuracion">
+
+                <h3>Número de réplicas</h3>
+
+                <input type="number"
+                       id="replicas"
+                       name="replicas"
+                       value="5"
+                       min="1"
+                       required>
+
+            </div>
+
+
+            <!-- BOTONES DE LA APLICACION -->
+
+            <div class="acciones">
+
+                <button type="button" id="visualizar">
+
+                    Visualizar escenario
+
+                </button>
+
+                <button type="button" id="ejecutar" disabled>
+
+                    Ejecutar algoritmos
+
+                </button>
+
+            </div>
+
+            <p id="estado" role="status"></p>
+
+        </form>
+
+
+        <!-- RESULTADOS DE LOS ALGORITMOS -->
+
+        <section id="resultados">
+
+            <h2 class="cabecera-resultados">
+
+                Resultados de los algoritmos
+
+            </h2>
+
+            <div class="panel resultado-metrica">
+
+                <div class="tabla-medicion">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Algoritmo</th>
+                                <th>Distancia</th>
+                                <th>Riesgo</th>
+                                <th>Recargas</th>
+                                <th>Tiempo (ms)</th>
+                                <th>Memoria (KiB)</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tabla-resultados">
+
+                            <tr>
+                                <td>Branch-and-Bound</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+
+                            <tr>
+                                <td>Heurística geométrica</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+
+                            <tr>
+                                <td>Metaheurística</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REPRESENTACION DEL ESCENARIO -->
+
+        <section id="escenario">
+
+            <h2 class="cabecera-resultados">
+
+                Escenario urbano
+
+            </h2>
+
+            <div class="panel resultado-metrica">
+
+
+                <!-- OPCIONES DE REPRESENTACION -->
+
+                <div class="selector-representacion">
+
+                    <label>
+
+                        <input type="radio"
+                               name="representacion"
+                               value="original"
+                               checked>
+
+                        Escenario original
+
+                    </label>
+
+                    <label>
+
+                        <input type="radio"
+                               name="representacion"
+                               value="todas">
+
+                        Todas las aristas
+
+                    </label>
+
+                    <label>
+
+                        <input type="radio"
+                               name="representacion"
+                               value="permitidas">
+
+                        Grafo navegable
+
+                    </label>
+
+                    <label>
+
+                        <input type="radio"
+                               name="representacion"
+                               value="ruta_prueba"
+                               id="opcion-ruta-prueba"
+                               disabled>
+
+                        Ruta de prueba
+
+                    </label>
+
+                </div>
+
+
+                <!-- CONTENEDOR DEL ESCENARIO -->
+
+                <div class="contenedor-escenario">
+
+
+                    <!-- REPRESENTACION GRAFICA -->
+
+                    <div id="grafica-escenario"></div>
+
+
+                    <!-- DATOS DEL ESCENARIO -->
+
+                    <div id="datos-escenario">
+
+
+                        <!-- DATOS ORIGINALES -->
+
+                        <div id="datos-originales">
+
+                            <h3>Coordenadas de los nodos</h3>
+
+                            <div class="tabla-medicion tabla-escenario">
+
+                                <table>
+
+                                    <thead>
+
+                                        <tr>
+                                            <th>Nodo</th>
+                                            <th>X</th>
+                                            <th>Y</th>
+                                            <th>Tipo</th>
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody id="tabla-nodos"></tbody>
+
+                                </table>
+
+                            </div>
+
+
+                            <h3>Zonas no-fly</h3>
+
+                            <div class="tabla-medicion tabla-escenario">
+
+                                <table>
+
+                                    <thead>
+
+                                        <tr>
+                                            <th>Zona</th>
+                                            <th>Vértices (x, y)</th>
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody id="tabla-nofly"></tbody>
+
+                                </table>
+
+                            </div>
+
+
+                            <!-- PARAMETROS DE BATERIA -->
+
+                            <div id="configuracion-escenario"></div>
+
+                        </div>
+
+
+                        <!-- DATOS DE LAS ARISTAS -->
+
+                        <div id="datos-aristas" hidden>
+
+                            <h3 id="titulo-aristas">
+
+                                Aristas del escenario
+
+                            </h3>
+
+                            <p id="resumen-aristas"></p>
+
+                            <div class="tabla-medicion tabla-escenario">
+
+                                <table>
+
+                                    <thead id="cabecera-aristas">
+
+                                        <tr>
+                                            <th>Origen</th>
+                                            <th>Destino</th>
+                                            <th>Estado</th>
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody id="tabla-aristas"></tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DATOS DE LA RUTA DE PRUEBA -->
+
+                        <div id="datos-ruta" hidden>
+
+                            <h3>Resultados de la ruta</h3>
+
+                            <p id="estado-ruta"></p>
+
+                            <p id="secuencia-ruta"></p>
+
+                            <div class="tabla-medicion tabla-escenario">
+
+                                <table>
+
+                                    <thead>
+
+                                        <tr>
+                                            <th>Parámetro</th>
+                                            <th>Valor</th>
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody id="tabla-metricas-ruta">
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+
+                            <!-- DETALLE DE LOS DESPLAZAMIENTOS -->
+
+                            <h3>Detalle de los desplazamientos</h3>
+
+                            <div class="tabla-medicion tabla-escenario">
+
+                                <table>
+
+                                    <thead>
+
+                                        <tr>
+                                            <th>Origen</th>
+                                            <th>Destino</th>
+                                            <th>Distancia</th>
+                                            <th>Riesgo</th>
+                                            <th>Consumo</th>
+                                            <th>Batería</th>
+                                            <th>Recarga</th>
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody id="tabla-trayectos"></tbody>
+
+                                </table>
+
+                            </div>
+
+
+                            <!-- EVOLUCION DE LA BATERIA -->
+
+                            <h3>Evolución de la batería</h3>
+
+                            <div id="grafica-bateria"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
