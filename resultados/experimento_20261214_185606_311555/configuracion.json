@@ -1,0 +1,69 @@
+{
+    "escenarios": [
+        10,
+        15,
+        20,
+        25
+    ],
+    "algoritmos": [
+        "exact_bb",
+        "geo_heuristic",
+        "metaheuristic"
+    ],
+    "numero_replicas": 5,
+    "semilla_inicial": 42,
+    "tiempo_maximo_bb": 10,
+    "intentos_hg": 500,
+    "intentos_iniciales_sa": 500,
+    "temperatura_inicial_sa": 1.0,
+    "temperatura_minima_sa": 0.001,
+    "factor_enfriamiento_sa": 0.95,
+    "iteraciones_por_temperatura_sa": 10,
+    "intentos_vecino_sa": 50,
+    "pesos_sa": [
+        0.4,
+        0.4,
+        0.2
+    ],
+    "maximo_recargas_sa": "Recargas iniciales + 2",
+    "medicion": "Tiempo y memoria en ejecuciones separadas",
+    "ejecuciones_internas_por_replica": 2,
+    "tiempo": "perf_counter sin tracemalloc; incluye inicializacion del algoritmo",
+    "memoria": "Pico de asignaciones Python con tracemalloc en segunda ejecucion",
+    "pareto": "Se conserva el frente de la primera ejecucion sin instrumentacion",
+    "limite_bb": "10 segundos en cada ejecucion; pueden variar los nodos explorados",
+    "construccion_grafo": "Excluida de ambas mediciones",
+    "semillas": [
+        42,
+        43,
+        44,
+        45,
+        46
+    ],
+    "entorno": {
+        "sistema_operativo": "Windows",
+        "version_sistema": "10.0.19045",
+        "arquitectura": "AMD64",
+        "version_python": "3.13.9",
+        "implementacion_python": "CPython",
+        "procesador": "Intel(R) Core(TM) i7-4790 CPU @ 3.60GHz",
+        "procesadores_logicos": 8,
+        "ram_instalada_gib": 32.0,
+        "versiones_librerias": {
+            "Flask": "3.1.3",
+            "networkx": "3.7",
+            "numpy": "2.5.5",
+            "pandas": "3.1.2",
+            "matplotlib": "3.11.2"
+        }
+    },
+    "sha256_instancias": {
+        "escenario_10.json": "702f102262a3670b3c8235dce7d11c78048ef130bf5cce22d27ec08a77ec531b",
+        "escenario_15.json": "c641f1dbcfe156ba56afb0473ef4fcfbeff4cea02aabf14d3bd1b8b5544351ad",
+        "escenario_20.json": "d42ca9f3b425601231fbbcd7c8f76e6b9dfd5c59b8057987c99ca438cf9a87fd",
+        "escenario_25.json": "0d9ab51c68abe64cd362fb906a316b481c2e4afa86c420915cb4339423a5e8e9"
+    },
+    "hipervolumen": "2D distancia y riesgo; referencia comun +10 %",
+    "diversidad": "2D distancia media euclidea normalizada; limites comunes",
+    "calidad": "Provisional hasta completar todas las replicas del escenario"
+}

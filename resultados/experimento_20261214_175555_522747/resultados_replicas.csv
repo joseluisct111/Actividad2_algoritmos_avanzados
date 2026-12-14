@@ -1,2 +1,0 @@
-﻿destinos;algoritmo;replica;semilla;factible;tiempo_ms;memoria_pico_kib;distancia_minima;riesgo_minimo;recargas_minimas;riesgo_mejor_distancia;recargas_mejor_distancia;total_pareto;soluciones_encontradas;busqueda_completa;tiempo_agotado;tiempo_inicializacion_ms;tiempo_busqueda_ms;hipervolumen;diversidad
-15;exact_bb;1;;True;10000.166100013303;1574.46875;47.90408890415397;7.9732305567480415;3;8.139897223414708;3;4;1169;False;True;;;26.907534185479776;0.8453668381009426

@@ -1,0 +1,3088 @@
+{
+    "metricas": {
+        "destinos": 15,
+        "algoritmo": "metaheuristic",
+        "replica": 1,
+        "semilla": 42,
+        "factible": true,
+        "tiempo_ms": 7119.578099998762,
+        "memoria_pico_kib": 397.3671875,
+        "metodologia_medicion": "Tiempo y memoria en ejecuciones separadas",
+        "tiempo_con_tracemalloc_ms": 19536.39190000831,
+        "factor_sobrecarga_tracemalloc": 2.7440378665151113,
+        "nodos_explorados": null,
+        "nodos_explorados_medicion_memoria": null,
+        "busqueda_completa_medicion_memoria": null,
+        "tiempo_agotado_medicion_memoria": null,
+        "factible_medicion_memoria": true,
+        "total_pareto_medicion_memoria": 6,
+        "distancia_minima": 47.81481955913792,
+        "riesgo_minimo": 6.672144774537699,
+        "recargas_minimas": 1,
+        "riesgo_mejor_distancia": 7.57842712474619,
+        "recargas_mejor_distancia": 2,
+        "total_pareto": 6,
+        "soluciones_encontradas": 1351,
+        "busqueda_completa": null,
+        "tiempo_agotado": null,
+        "tiempo_inicializacion_ms": 4475.660800002515,
+        "tiempo_busqueda_ms": 2643.8925999973435
+    },
+    "resultado": {
+        "algoritmo": "Simulated Annealing",
+        "factible": true,
+        "mejor_ruta": {
+            "factible": true,
+            "ruta": [
+                "A",
+                "B",
+                "M",
+                "C",
+                "D",
+                "N",
+                "R2",
+                "E",
+                "O",
+                "F",
+                "G",
+                "H",
+                "I",
+                "P",
+                "K",
+                "R1",
+                "J",
+                "L",
+                "A"
+            ],
+            "distancia_total": 47.81481955913792,
+            "riesgo_total": 7.57842712474619,
+            "consumo_total": 47.81481955913792,
+            "bateria_restante": 19.502634848739046,
+            "numero_recargas": 2,
+            "trayectos": [
+                {
+                    "origen": "A",
+                    "destino": "B",
+                    "distancia": 3.0,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 3.0,
+                    "bateria_llegada": 27.0,
+                    "bateria_restante": 27.0,
+                    "recarga": false
+                },
+                {
+                    "origen": "B",
+                    "destino": "M",
+                    "distancia": 2.0,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 2.0,
+                    "bateria_llegada": 25.0,
+                    "bateria_restante": 25.0,
+                    "recarga": false
+                },
+                {
+                    "origen": "M",
+                    "destino": "C",
+                    "distancia": 2.0,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 2.0,
+                    "bateria_llegada": 23.0,
+                    "bateria_restante": 23.0,
+                    "recarga": false
+                },
+                {
+                    "origen": "C",
+                    "destino": "D",
+                    "distancia": 3.1622776601683795,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 3.1622776601683795,
+                    "bateria_llegada": 19.837722339831622,
+                    "bateria_restante": 19.837722339831622,
+                    "recarga": false
+                },
+                {
+                    "origen": "D",
+                    "destino": "N",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.5,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 17.601654362331832,
+                    "bateria_restante": 17.601654362331832,
+                    "recarga": false
+                },
+                {
+                    "origen": "N",
+                    "destino": "R2",
+                    "distancia": 1.0,
+                    "riesgo": 0.5,
+                    "consumo": 1.0,
+                    "bateria_llegada": 16.601654362331832,
+                    "bateria_restante": 30,
+                    "recarga": true
+                },
+                {
+                    "origen": "R2",
+                    "destino": "E",
+                    "distancia": 1.4142135623730951,
+                    "riesgo": 0.5,
+                    "consumo": 1.4142135623730951,
+                    "bateria_llegada": 28.585786437626904,
+                    "bateria_restante": 28.585786437626904,
+                    "recarga": false
+                },
+                {
+                    "origen": "E",
+                    "destino": "O",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 26.349718460127114,
+                    "bateria_restante": 26.349718460127114,
+                    "recarga": false
+                },
+                {
+                    "origen": "O",
+                    "destino": "F",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 24.113650482627325,
+                    "bateria_restante": 24.113650482627325,
+                    "recarga": false
+                },
+                {
+                    "origen": "F",
+                    "destino": "G",
+                    "distancia": 3.1622776601683795,
+                    "riesgo": 0.5,
+                    "consumo": 3.1622776601683795,
+                    "bateria_llegada": 20.951372822458946,
+                    "bateria_restante": 20.951372822458946,
+                    "recarga": false
+                },
+                {
+                    "origen": "G",
+                    "destino": "H",
+                    "distancia": 4.0,
+                    "riesgo": 0.5,
+                    "consumo": 4.0,
+                    "bateria_llegada": 16.951372822458946,
+                    "bateria_restante": 16.951372822458946,
+                    "recarga": false
+                },
+                {
+                    "origen": "H",
+                    "destino": "I",
+                    "distancia": 3.1622776601683795,
+                    "riesgo": 0.4142135623730951,
+                    "consumo": 3.1622776601683795,
+                    "bateria_llegada": 13.789095162290566,
+                    "bateria_restante": 13.789095162290566,
+                    "recarga": false
+                },
+                {
+                    "origen": "I",
+                    "destino": "P",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.25,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 11.553027184790777,
+                    "bateria_restante": 11.553027184790777,
+                    "recarga": false
+                },
+                {
+                    "origen": "P",
+                    "destino": "K",
+                    "distancia": 4.47213595499958,
+                    "riesgo": 0.4142135623730951,
+                    "consumo": 4.47213595499958,
+                    "bateria_llegada": 7.080891229791197,
+                    "bateria_restante": 7.080891229791197,
+                    "recarga": false
+                },
+                {
+                    "origen": "K",
+                    "destino": "R1",
+                    "distancia": 1.0,
+                    "riesgo": 0.5,
+                    "consumo": 1.0,
+                    "bateria_llegada": 6.080891229791197,
+                    "bateria_restante": 30,
+                    "recarga": true
+                },
+                {
+                    "origen": "R1",
+                    "destino": "J",
+                    "distancia": 5.0990195135927845,
+                    "riesgo": 0.5,
+                    "consumo": 5.0990195135927845,
+                    "bateria_llegada": 24.900980486407214,
+                    "bateria_restante": 24.900980486407214,
+                    "recarga": false
+                },
+                {
+                    "origen": "J",
+                    "destino": "L",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.5,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 22.664912508907424,
+                    "bateria_restante": 22.664912508907424,
+                    "recarga": false
+                },
+                {
+                    "origen": "L",
+                    "destino": "A",
+                    "distancia": 3.1622776601683795,
+                    "riesgo": 0.5,
+                    "consumo": 3.1622776601683795,
+                    "bateria_llegada": 19.502634848739046,
+                    "bateria_restante": 19.502634848739046,
+                    "recarga": false
+                }
+            ],
+            "alfa": 0.75,
+            "intento": 202,
+            "destinos_intermedios_visitados": 0
+        },
+        "pareto": [
+            {
+                "factible": true,
+                "ruta": [
+                    "A",
+                    "B",
+                    "M",
+                    "C",
+                    "D",
+                    "N",
+                    "R2",
+                    "E",
+                    "O",
+                    "F",
+                    "G",
+                    "H",
+                    "I",
+                    "P",
+                    "K",
+                    "R1",
+                    "J",
+                    "L",
+                    "A"
+                ],
+                "distancia_total": 47.81481955913792,
+                "riesgo_total": 7.57842712474619,
+                "consumo_total": 47.81481955913792,
+                "bateria_restante": 19.502634848739046,
+                "numero_recargas": 2,
+                "trayectos": [
+                    {
+                        "origen": "A",
+                        "destino": "B",
+                        "distancia": 3.0,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 3.0,
+                        "bateria_llegada": 27.0,
+                        "bateria_restante": 27.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "B",
+                        "destino": "M",
+                        "distancia": 2.0,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 2.0,
+                        "bateria_llegada": 25.0,
+                        "bateria_restante": 25.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "M",
+                        "destino": "C",
+                        "distancia": 2.0,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 2.0,
+                        "bateria_llegada": 23.0,
+                        "bateria_restante": 23.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "C",
+                        "destino": "D",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 19.837722339831622,
+                        "bateria_restante": 19.837722339831622,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "D",
+                        "destino": "N",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.5,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 17.601654362331832,
+                        "bateria_restante": 17.601654362331832,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "N",
+                        "destino": "R2",
+                        "distancia": 1.0,
+                        "riesgo": 0.5,
+                        "consumo": 1.0,
+                        "bateria_llegada": 16.601654362331832,
+                        "bateria_restante": 30,
+                        "recarga": true
+                    },
+                    {
+                        "origen": "R2",
+                        "destino": "E",
+                        "distancia": 1.4142135623730951,
+                        "riesgo": 0.5,
+                        "consumo": 1.4142135623730951,
+                        "bateria_llegada": 28.585786437626904,
+                        "bateria_restante": 28.585786437626904,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "E",
+                        "destino": "O",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 26.349718460127114,
+                        "bateria_restante": 26.349718460127114,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "O",
+                        "destino": "F",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 24.113650482627325,
+                        "bateria_restante": 24.113650482627325,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "F",
+                        "destino": "G",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.5,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 20.951372822458946,
+                        "bateria_restante": 20.951372822458946,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "G",
+                        "destino": "H",
+                        "distancia": 4.0,
+                        "riesgo": 0.5,
+                        "consumo": 4.0,
+                        "bateria_llegada": 16.951372822458946,
+                        "bateria_restante": 16.951372822458946,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "H",
+                        "destino": "I",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.4142135623730951,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 13.789095162290566,
+                        "bateria_restante": 13.789095162290566,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "I",
+                        "destino": "P",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.25,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 11.553027184790777,
+                        "bateria_restante": 11.553027184790777,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "P",
+                        "destino": "K",
+                        "distancia": 4.47213595499958,
+                        "riesgo": 0.4142135623730951,
+                        "consumo": 4.47213595499958,
+                        "bateria_llegada": 7.080891229791197,
+                        "bateria_restante": 7.080891229791197,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "K",
+                        "destino": "R1",
+                        "distancia": 1.0,
+                        "riesgo": 0.5,
+                        "consumo": 1.0,
+                        "bateria_llegada": 6.080891229791197,
+                        "bateria_restante": 30,
+                        "recarga": true
+                    },
+                    {
+                        "origen": "R1",
+                        "destino": "J",
+                        "distancia": 5.0990195135927845,
+                        "riesgo": 0.5,
+                        "consumo": 5.0990195135927845,
+                        "bateria_llegada": 24.900980486407214,
+                        "bateria_restante": 24.900980486407214,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "J",
+                        "destino": "L",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.5,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 22.664912508907424,
+                        "bateria_restante": 22.664912508907424,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "L",
+                        "destino": "A",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.5,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 19.502634848739046,
+                        "bateria_restante": 19.502634848739046,
+                        "recarga": false
+                    }
+                ],
+                "alfa": 0.75,
+                "intento": 202,
+                "destinos_intermedios_visitados": 0
+            },
+            {
+                "factible": true,
+                "ruta": [
+                    "A",
+                    "B",
+                    "M",
+                    "C",
+                    "D",
+                    "N",
+                    "E",
+                    "K",
+                    "R2",
+                    "O",
+                    "F",
+                    "G",
+                    "H",
+                    "I",
+                    "P",
+                    "J",
+                    "L",
+                    "A"
+                ],
+                "distancia_total": 49.188624131289906,
+                "riesgo_total": 7.054110785787803,
+                "consumo_total": 49.188624131289906,
+                "bateria_restante": 4.568895109495703,
+                "numero_recargas": 1,
+                "trayectos": [
+                    {
+                        "origen": "A",
+                        "destino": "B",
+                        "distancia": 3.0,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 3.0,
+                        "bateria_llegada": 27.0,
+                        "bateria_restante": 27.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "B",
+                        "destino": "M",
+                        "distancia": 2.0,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 2.0,
+                        "bateria_llegada": 25.0,
+                        "bateria_restante": 25.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "M",
+                        "destino": "C",
+                        "distancia": 2.0,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 2.0,
+                        "bateria_llegada": 23.0,
+                        "bateria_restante": 23.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "C",
+                        "destino": "D",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 19.837722339831622,
+                        "bateria_restante": 19.837722339831622,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "D",
+                        "destino": "N",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.5,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 17.601654362331832,
+                        "bateria_restante": 17.601654362331832,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "N",
+                        "destino": "E",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.5,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 15.365586384832042,
+                        "bateria_restante": 15.365586384832042,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "E",
+                        "destino": "K",
+                        "distancia": 5.0,
+                        "riesgo": 0.4142135623730951,
+                        "consumo": 5.0,
+                        "bateria_llegada": 10.365586384832042,
+                        "bateria_restante": 10.365586384832042,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "K",
+                        "destino": "R2",
+                        "distancia": 4.123105625617661,
+                        "riesgo": 0.5,
+                        "consumo": 4.123105625617661,
+                        "bateria_llegada": 6.242480759214382,
+                        "bateria_restante": 30,
+                        "recarga": true
+                    },
+                    {
+                        "origen": "R2",
+                        "destino": "O",
+                        "distancia": 3.0,
+                        "riesgo": 0.5,
+                        "consumo": 3.0,
+                        "bateria_llegada": 27.0,
+                        "bateria_restante": 27.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "O",
+                        "destino": "F",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 24.76393202250021,
+                        "bateria_restante": 24.76393202250021,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "F",
+                        "destino": "G",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.5,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 21.601654362331832,
+                        "bateria_restante": 21.601654362331832,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "G",
+                        "destino": "H",
+                        "distancia": 4.0,
+                        "riesgo": 0.5,
+                        "consumo": 4.0,
+                        "bateria_llegada": 17.601654362331832,
+                        "bateria_restante": 17.601654362331832,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "H",
+                        "destino": "I",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.4142135623730951,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 14.439376702163452,
+                        "bateria_restante": 14.439376702163452,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "I",
+                        "destino": "P",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.25,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 12.203308724663662,
+                        "bateria_restante": 12.203308724663662,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "P",
+                        "destino": "J",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.3090169943749474,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 9.967240747163872,
+                        "bateria_restante": 9.967240747163872,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "J",
+                        "destino": "L",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.5,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 7.731172769664083,
+                        "bateria_restante": 7.731172769664083,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "L",
+                        "destino": "A",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.5,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 4.568895109495703,
+                        "bateria_restante": 4.568895109495703,
+                        "recarga": false
+                    }
+                ],
+                "coste": 0.8838185585886992,
+                "iteracion": 1080,
+                "operacion": "intercambio"
+            },
+            {
+                "factible": true,
+                "ruta": [
+                    "A",
+                    "B",
+                    "M",
+                    "C",
+                    "D",
+                    "N",
+                    "O",
+                    "K",
+                    "R2",
+                    "E",
+                    "F",
+                    "G",
+                    "H",
+                    "I",
+                    "P",
+                    "J",
+                    "L",
+                    "A"
+                ],
+                "distancia_total": 50.60283769366301,
+                "riesgo_total": 7.029794446829418,
+                "consumo_total": 50.60283769366301,
+                "bateria_restante": 4.390749524622397,
+                "numero_recargas": 1,
+                "trayectos": [
+                    {
+                        "origen": "A",
+                        "destino": "B",
+                        "distancia": 3.0,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 3.0,
+                        "bateria_llegada": 27.0,
+                        "bateria_restante": 27.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "B",
+                        "destino": "M",
+                        "distancia": 2.0,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 2.0,
+                        "bateria_llegada": 25.0,
+                        "bateria_restante": 25.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "M",
+                        "destino": "C",
+                        "distancia": 2.0,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 2.0,
+                        "bateria_llegada": 23.0,
+                        "bateria_restante": 23.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "C",
+                        "destino": "D",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 19.837722339831622,
+                        "bateria_restante": 19.837722339831622,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "D",
+                        "destino": "N",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.5,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 17.601654362331832,
+                        "bateria_restante": 17.601654362331832,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "N",
+                        "destino": "O",
+                        "distancia": 4.0,
+                        "riesgo": 0.5,
+                        "consumo": 4.0,
+                        "bateria_llegada": 13.601654362331832,
+                        "bateria_restante": 13.601654362331832,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "O",
+                        "destino": "K",
+                        "distancia": 4.47213595499958,
+                        "riesgo": 0.4142135623730951,
+                        "consumo": 4.47213595499958,
+                        "bateria_llegada": 9.129518407332252,
+                        "bateria_restante": 9.129518407332252,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "K",
+                        "destino": "R2",
+                        "distancia": 4.123105625617661,
+                        "riesgo": 0.5,
+                        "consumo": 4.123105625617661,
+                        "bateria_llegada": 5.006412781714592,
+                        "bateria_restante": 30,
+                        "recarga": true
+                    },
+                    {
+                        "origen": "R2",
+                        "destino": "E",
+                        "distancia": 1.4142135623730951,
+                        "riesgo": 0.5,
+                        "consumo": 1.4142135623730951,
+                        "bateria_llegada": 28.585786437626904,
+                        "bateria_restante": 28.585786437626904,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "E",
+                        "destino": "F",
+                        "distancia": 4.0,
+                        "riesgo": 0.3090169943749474,
+                        "consumo": 4.0,
+                        "bateria_llegada": 24.585786437626904,
+                        "bateria_restante": 24.585786437626904,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "F",
+                        "destino": "G",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.5,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 21.423508777458526,
+                        "bateria_restante": 21.423508777458526,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "G",
+                        "destino": "H",
+                        "distancia": 4.0,
+                        "riesgo": 0.5,
+                        "consumo": 4.0,
+                        "bateria_llegada": 17.423508777458526,
+                        "bateria_restante": 17.423508777458526,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "H",
+                        "destino": "I",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.4142135623730951,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 14.261231117290146,
+                        "bateria_restante": 14.261231117290146,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "I",
+                        "destino": "P",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.25,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 12.025163139790356,
+                        "bateria_restante": 12.025163139790356,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "P",
+                        "destino": "J",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.3090169943749474,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 9.789095162290566,
+                        "bateria_restante": 9.789095162290566,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "J",
+                        "destino": "L",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.5,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 7.553027184790777,
+                        "bateria_restante": 7.553027184790777,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "L",
+                        "destino": "A",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.5,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 4.390749524622397,
+                        "bateria_restante": 4.390749524622397,
+                        "recarga": false
+                    }
+                ],
+                "coste": 0.8943658633506464,
+                "iteracion": 956,
+                "operacion": "intercambio"
+            },
+            {
+                "factible": true,
+                "ruta": [
+                    "A",
+                    "B",
+                    "M",
+                    "C",
+                    "D",
+                    "E",
+                    "K",
+                    "R2",
+                    "N",
+                    "O",
+                    "F",
+                    "G",
+                    "H",
+                    "I",
+                    "P",
+                    "J",
+                    "L",
+                    "A"
+                ],
+                "distancia_total": 50.71648817629033,
+                "riesgo_total": 6.863127780162752,
+                "consumo_total": 50.71648817629033,
+                "bateria_restante": 2.568895109495703,
+                "numero_recargas": 1,
+                "trayectos": [
+                    {
+                        "origen": "A",
+                        "destino": "B",
+                        "distancia": 3.0,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 3.0,
+                        "bateria_llegada": 27.0,
+                        "bateria_restante": 27.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "B",
+                        "destino": "M",
+                        "distancia": 2.0,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 2.0,
+                        "bateria_llegada": 25.0,
+                        "bateria_restante": 25.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "M",
+                        "destino": "C",
+                        "distancia": 2.0,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 2.0,
+                        "bateria_llegada": 23.0,
+                        "bateria_restante": 23.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "C",
+                        "destino": "D",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 19.837722339831622,
+                        "bateria_restante": 19.837722339831622,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "D",
+                        "destino": "E",
+                        "distancia": 4.0,
+                        "riesgo": 0.3090169943749474,
+                        "consumo": 4.0,
+                        "bateria_llegada": 15.837722339831622,
+                        "bateria_restante": 15.837722339831622,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "E",
+                        "destino": "K",
+                        "distancia": 5.0,
+                        "riesgo": 0.4142135623730951,
+                        "consumo": 5.0,
+                        "bateria_llegada": 10.837722339831622,
+                        "bateria_restante": 10.837722339831622,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "K",
+                        "destino": "R2",
+                        "distancia": 4.123105625617661,
+                        "riesgo": 0.5,
+                        "consumo": 4.123105625617661,
+                        "bateria_llegada": 6.714616714213961,
+                        "bateria_restante": 30,
+                        "recarga": true
+                    },
+                    {
+                        "origen": "R2",
+                        "destino": "N",
+                        "distancia": 1.0,
+                        "riesgo": 0.5,
+                        "consumo": 1.0,
+                        "bateria_llegada": 29.0,
+                        "bateria_restante": 29.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "N",
+                        "destino": "O",
+                        "distancia": 4.0,
+                        "riesgo": 0.5,
+                        "consumo": 4.0,
+                        "bateria_llegada": 25.0,
+                        "bateria_restante": 25.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "O",
+                        "destino": "F",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 22.76393202250021,
+                        "bateria_restante": 22.76393202250021,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "F",
+                        "destino": "G",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.5,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 19.601654362331832,
+                        "bateria_restante": 19.601654362331832,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "G",
+                        "destino": "H",
+                        "distancia": 4.0,
+                        "riesgo": 0.5,
+                        "consumo": 4.0,
+                        "bateria_llegada": 15.601654362331832,
+                        "bateria_restante": 15.601654362331832,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "H",
+                        "destino": "I",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.4142135623730951,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 12.439376702163452,
+                        "bateria_restante": 12.439376702163452,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "I",
+                        "destino": "P",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.25,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 10.203308724663662,
+                        "bateria_restante": 10.203308724663662,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "P",
+                        "destino": "J",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.3090169943749474,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 7.967240747163872,
+                        "bateria_restante": 7.967240747163872,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "J",
+                        "destino": "L",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.5,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 5.731172769664083,
+                        "bateria_restante": 5.731172769664083,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "L",
+                        "destino": "A",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.5,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 2.568895109495703,
+                        "bateria_restante": 2.568895109495703,
+                        "recarga": false
+                    }
+                ],
+                "coste": 0.8865197185050956,
+                "iteracion": 1085,
+                "operacion": "desplazamiento"
+            },
+            {
+                "factible": true,
+                "ruta": [
+                    "A",
+                    "L",
+                    "B",
+                    "M",
+                    "C",
+                    "D",
+                    "E",
+                    "K",
+                    "R2",
+                    "N",
+                    "O",
+                    "F",
+                    "G",
+                    "H",
+                    "I",
+                    "P",
+                    "J",
+                    "A"
+                ],
+                "distancia_total": 54.085971474254535,
+                "riesgo_total": 6.838811441204365,
+                "consumo_total": 54.085971474254535,
+                "bateria_restante": 2.9672407471638724,
+                "numero_recargas": 1,
+                "trayectos": [
+                    {
+                        "origen": "A",
+                        "destino": "L",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.5,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 26.837722339831622,
+                        "bateria_restante": 26.837722339831622,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "L",
+                        "destino": "B",
+                        "distancia": 3.605551275463989,
+                        "riesgo": 0.5,
+                        "consumo": 3.605551275463989,
+                        "bateria_llegada": 23.232171064367634,
+                        "bateria_restante": 23.232171064367634,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "B",
+                        "destino": "M",
+                        "distancia": 2.0,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 2.0,
+                        "bateria_llegada": 21.232171064367634,
+                        "bateria_restante": 21.232171064367634,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "M",
+                        "destino": "C",
+                        "distancia": 2.0,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 2.0,
+                        "bateria_llegada": 19.232171064367634,
+                        "bateria_restante": 19.232171064367634,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "C",
+                        "destino": "D",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 16.069893404199256,
+                        "bateria_restante": 16.069893404199256,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "D",
+                        "destino": "E",
+                        "distancia": 4.0,
+                        "riesgo": 0.3090169943749474,
+                        "consumo": 4.0,
+                        "bateria_llegada": 12.069893404199256,
+                        "bateria_restante": 12.069893404199256,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "E",
+                        "destino": "K",
+                        "distancia": 5.0,
+                        "riesgo": 0.4142135623730951,
+                        "consumo": 5.0,
+                        "bateria_llegada": 7.069893404199256,
+                        "bateria_restante": 7.069893404199256,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "K",
+                        "destino": "R2",
+                        "distancia": 4.123105625617661,
+                        "riesgo": 0.5,
+                        "consumo": 4.123105625617661,
+                        "bateria_llegada": 2.9467877785815952,
+                        "bateria_restante": 30,
+                        "recarga": true
+                    },
+                    {
+                        "origen": "R2",
+                        "destino": "N",
+                        "distancia": 1.0,
+                        "riesgo": 0.5,
+                        "consumo": 1.0,
+                        "bateria_llegada": 29.0,
+                        "bateria_restante": 29.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "N",
+                        "destino": "O",
+                        "distancia": 4.0,
+                        "riesgo": 0.5,
+                        "consumo": 4.0,
+                        "bateria_llegada": 25.0,
+                        "bateria_restante": 25.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "O",
+                        "destino": "F",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 22.76393202250021,
+                        "bateria_restante": 22.76393202250021,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "F",
+                        "destino": "G",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.5,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 19.601654362331832,
+                        "bateria_restante": 19.601654362331832,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "G",
+                        "destino": "H",
+                        "distancia": 4.0,
+                        "riesgo": 0.5,
+                        "consumo": 4.0,
+                        "bateria_llegada": 15.601654362331832,
+                        "bateria_restante": 15.601654362331832,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "H",
+                        "destino": "I",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.4142135623730951,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 12.439376702163452,
+                        "bateria_restante": 12.439376702163452,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "I",
+                        "destino": "P",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.25,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 10.203308724663662,
+                        "bateria_restante": 10.203308724663662,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "P",
+                        "destino": "J",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.3090169943749474,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 7.967240747163872,
+                        "bateria_restante": 7.967240747163872,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "J",
+                        "destino": "A",
+                        "distancia": 5.0,
+                        "riesgo": 0.3090169943749474,
+                        "consumo": 5.0,
+                        "bateria_llegada": 2.9672407471638724,
+                        "bateria_restante": 2.9672407471638724,
+                        "recarga": false
+                    }
+                ],
+                "coste": 0.913424041895318,
+                "iteracion": 1162,
+                "operacion": "desplazamiento"
+            },
+            {
+                "factible": true,
+                "ruta": [
+                    "A",
+                    "B",
+                    "M",
+                    "C",
+                    "D",
+                    "E",
+                    "F",
+                    "O",
+                    "K",
+                    "R2",
+                    "N",
+                    "G",
+                    "H",
+                    "I",
+                    "P",
+                    "J",
+                    "L",
+                    "A"
+                ],
+                "distancia_total": 54.306456360402045,
+                "riesgo_total": 6.672144774537699,
+                "consumo_total": 54.306456360402045,
+                "bateria_restante": 4.6871308578833535,
+                "numero_recargas": 1,
+                "trayectos": [
+                    {
+                        "origen": "A",
+                        "destino": "B",
+                        "distancia": 3.0,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 3.0,
+                        "bateria_llegada": 27.0,
+                        "bateria_restante": 27.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "B",
+                        "destino": "M",
+                        "distancia": 2.0,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 2.0,
+                        "bateria_llegada": 25.0,
+                        "bateria_restante": 25.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "M",
+                        "destino": "C",
+                        "distancia": 2.0,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 2.0,
+                        "bateria_llegada": 23.0,
+                        "bateria_restante": 23.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "C",
+                        "destino": "D",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 19.837722339831622,
+                        "bateria_restante": 19.837722339831622,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "D",
+                        "destino": "E",
+                        "distancia": 4.0,
+                        "riesgo": 0.3090169943749474,
+                        "consumo": 4.0,
+                        "bateria_llegada": 15.837722339831622,
+                        "bateria_restante": 15.837722339831622,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "E",
+                        "destino": "F",
+                        "distancia": 4.0,
+                        "riesgo": 0.3090169943749474,
+                        "consumo": 4.0,
+                        "bateria_llegada": 11.837722339831622,
+                        "bateria_restante": 11.837722339831622,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "F",
+                        "destino": "O",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.3333333333333333,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 9.601654362331832,
+                        "bateria_restante": 9.601654362331832,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "O",
+                        "destino": "K",
+                        "distancia": 4.47213595499958,
+                        "riesgo": 0.4142135623730951,
+                        "consumo": 4.47213595499958,
+                        "bateria_llegada": 5.129518407332252,
+                        "bateria_restante": 5.129518407332252,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "K",
+                        "destino": "R2",
+                        "distancia": 4.123105625617661,
+                        "riesgo": 0.5,
+                        "consumo": 4.123105625617661,
+                        "bateria_llegada": 1.0064127817145918,
+                        "bateria_restante": 30,
+                        "recarga": true
+                    },
+                    {
+                        "origen": "R2",
+                        "destino": "N",
+                        "distancia": 1.0,
+                        "riesgo": 0.5,
+                        "consumo": 1.0,
+                        "bateria_llegada": 29.0,
+                        "bateria_restante": 29.0,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "N",
+                        "destino": "G",
+                        "distancia": 7.280109889280518,
+                        "riesgo": 0.5,
+                        "consumo": 7.280109889280518,
+                        "bateria_llegada": 21.719890110719483,
+                        "bateria_restante": 21.719890110719483,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "G",
+                        "destino": "H",
+                        "distancia": 4.0,
+                        "riesgo": 0.5,
+                        "consumo": 4.0,
+                        "bateria_llegada": 17.719890110719483,
+                        "bateria_restante": 17.719890110719483,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "H",
+                        "destino": "I",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.4142135623730951,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 14.557612450551103,
+                        "bateria_restante": 14.557612450551103,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "I",
+                        "destino": "P",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.25,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 12.321544473051313,
+                        "bateria_restante": 12.321544473051313,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "P",
+                        "destino": "J",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.3090169943749474,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 10.085476495551523,
+                        "bateria_restante": 10.085476495551523,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "J",
+                        "destino": "L",
+                        "distancia": 2.23606797749979,
+                        "riesgo": 0.5,
+                        "consumo": 2.23606797749979,
+                        "bateria_llegada": 7.8494085180517335,
+                        "bateria_restante": 7.8494085180517335,
+                        "recarga": false
+                    },
+                    {
+                        "origen": "L",
+                        "destino": "A",
+                        "distancia": 3.1622776601683795,
+                        "riesgo": 0.5,
+                        "consumo": 3.1622776601683795,
+                        "bateria_llegada": 4.6871308578833535,
+                        "bateria_restante": 4.6871308578833535,
+                        "recarga": false
+                    }
+                ],
+                "coste": 0.9064716317078102,
+                "iteracion": 945,
+                "operacion": "eliminar_recarga"
+            }
+        ],
+        "total_pareto": 6,
+        "solucion_inicial": {
+            "factible": true,
+            "ruta": [
+                "A",
+                "B",
+                "M",
+                "C",
+                "D",
+                "N",
+                "R2",
+                "E",
+                "O",
+                "F",
+                "G",
+                "H",
+                "I",
+                "P",
+                "K",
+                "R1",
+                "J",
+                "L",
+                "A"
+            ],
+            "distancia_total": 47.81481955913792,
+            "riesgo_total": 7.57842712474619,
+            "consumo_total": 47.81481955913792,
+            "bateria_restante": 19.502634848739046,
+            "numero_recargas": 2,
+            "trayectos": [
+                {
+                    "origen": "A",
+                    "destino": "B",
+                    "distancia": 3.0,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 3.0,
+                    "bateria_llegada": 27.0,
+                    "bateria_restante": 27.0,
+                    "recarga": false
+                },
+                {
+                    "origen": "B",
+                    "destino": "M",
+                    "distancia": 2.0,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 2.0,
+                    "bateria_llegada": 25.0,
+                    "bateria_restante": 25.0,
+                    "recarga": false
+                },
+                {
+                    "origen": "M",
+                    "destino": "C",
+                    "distancia": 2.0,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 2.0,
+                    "bateria_llegada": 23.0,
+                    "bateria_restante": 23.0,
+                    "recarga": false
+                },
+                {
+                    "origen": "C",
+                    "destino": "D",
+                    "distancia": 3.1622776601683795,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 3.1622776601683795,
+                    "bateria_llegada": 19.837722339831622,
+                    "bateria_restante": 19.837722339831622,
+                    "recarga": false
+                },
+                {
+                    "origen": "D",
+                    "destino": "N",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.5,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 17.601654362331832,
+                    "bateria_restante": 17.601654362331832,
+                    "recarga": false
+                },
+                {
+                    "origen": "N",
+                    "destino": "R2",
+                    "distancia": 1.0,
+                    "riesgo": 0.5,
+                    "consumo": 1.0,
+                    "bateria_llegada": 16.601654362331832,
+                    "bateria_restante": 30,
+                    "recarga": true
+                },
+                {
+                    "origen": "R2",
+                    "destino": "E",
+                    "distancia": 1.4142135623730951,
+                    "riesgo": 0.5,
+                    "consumo": 1.4142135623730951,
+                    "bateria_llegada": 28.585786437626904,
+                    "bateria_restante": 28.585786437626904,
+                    "recarga": false
+                },
+                {
+                    "origen": "E",
+                    "destino": "O",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 26.349718460127114,
+                    "bateria_restante": 26.349718460127114,
+                    "recarga": false
+                },
+                {
+                    "origen": "O",
+                    "destino": "F",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 24.113650482627325,
+                    "bateria_restante": 24.113650482627325,
+                    "recarga": false
+                },
+                {
+                    "origen": "F",
+                    "destino": "G",
+                    "distancia": 3.1622776601683795,
+                    "riesgo": 0.5,
+                    "consumo": 3.1622776601683795,
+                    "bateria_llegada": 20.951372822458946,
+                    "bateria_restante": 20.951372822458946,
+                    "recarga": false
+                },
+                {
+                    "origen": "G",
+                    "destino": "H",
+                    "distancia": 4.0,
+                    "riesgo": 0.5,
+                    "consumo": 4.0,
+                    "bateria_llegada": 16.951372822458946,
+                    "bateria_restante": 16.951372822458946,
+                    "recarga": false
+                },
+                {
+                    "origen": "H",
+                    "destino": "I",
+                    "distancia": 3.1622776601683795,
+                    "riesgo": 0.4142135623730951,
+                    "consumo": 3.1622776601683795,
+                    "bateria_llegada": 13.789095162290566,
+                    "bateria_restante": 13.789095162290566,
+                    "recarga": false
+                },
+                {
+                    "origen": "I",
+                    "destino": "P",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.25,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 11.553027184790777,
+                    "bateria_restante": 11.553027184790777,
+                    "recarga": false
+                },
+                {
+                    "origen": "P",
+                    "destino": "K",
+                    "distancia": 4.47213595499958,
+                    "riesgo": 0.4142135623730951,
+                    "consumo": 4.47213595499958,
+                    "bateria_llegada": 7.080891229791197,
+                    "bateria_restante": 7.080891229791197,
+                    "recarga": false
+                },
+                {
+                    "origen": "K",
+                    "destino": "R1",
+                    "distancia": 1.0,
+                    "riesgo": 0.5,
+                    "consumo": 1.0,
+                    "bateria_llegada": 6.080891229791197,
+                    "bateria_restante": 30,
+                    "recarga": true
+                },
+                {
+                    "origen": "R1",
+                    "destino": "J",
+                    "distancia": 5.0990195135927845,
+                    "riesgo": 0.5,
+                    "consumo": 5.0990195135927845,
+                    "bateria_llegada": 24.900980486407214,
+                    "bateria_restante": 24.900980486407214,
+                    "recarga": false
+                },
+                {
+                    "origen": "J",
+                    "destino": "L",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.5,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 22.664912508907424,
+                    "bateria_restante": 22.664912508907424,
+                    "recarga": false
+                },
+                {
+                    "origen": "L",
+                    "destino": "A",
+                    "distancia": 3.1622776601683795,
+                    "riesgo": 0.5,
+                    "consumo": 3.1622776601683795,
+                    "bateria_llegada": 19.502634848739046,
+                    "bateria_restante": 19.502634848739046,
+                    "recarga": false
+                }
+            ],
+            "alfa": 0.75,
+            "intento": 202,
+            "destinos_intermedios_visitados": 0
+        },
+        "solucion_final": {
+            "factible": true,
+            "ruta": [
+                "A",
+                "B",
+                "M",
+                "C",
+                "D",
+                "N",
+                "E",
+                "K",
+                "R2",
+                "O",
+                "F",
+                "G",
+                "H",
+                "I",
+                "P",
+                "J",
+                "L",
+                "A"
+            ],
+            "distancia_total": 49.188624131289906,
+            "riesgo_total": 7.054110785787803,
+            "consumo_total": 49.188624131289906,
+            "bateria_restante": 4.568895109495703,
+            "numero_recargas": 1,
+            "trayectos": [
+                {
+                    "origen": "A",
+                    "destino": "B",
+                    "distancia": 3.0,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 3.0,
+                    "bateria_llegada": 27.0,
+                    "bateria_restante": 27.0,
+                    "recarga": false
+                },
+                {
+                    "origen": "B",
+                    "destino": "M",
+                    "distancia": 2.0,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 2.0,
+                    "bateria_llegada": 25.0,
+                    "bateria_restante": 25.0,
+                    "recarga": false
+                },
+                {
+                    "origen": "M",
+                    "destino": "C",
+                    "distancia": 2.0,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 2.0,
+                    "bateria_llegada": 23.0,
+                    "bateria_restante": 23.0,
+                    "recarga": false
+                },
+                {
+                    "origen": "C",
+                    "destino": "D",
+                    "distancia": 3.1622776601683795,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 3.1622776601683795,
+                    "bateria_llegada": 19.837722339831622,
+                    "bateria_restante": 19.837722339831622,
+                    "recarga": false
+                },
+                {
+                    "origen": "D",
+                    "destino": "N",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.5,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 17.601654362331832,
+                    "bateria_restante": 17.601654362331832,
+                    "recarga": false
+                },
+                {
+                    "origen": "N",
+                    "destino": "E",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.5,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 15.365586384832042,
+                    "bateria_restante": 15.365586384832042,
+                    "recarga": false
+                },
+                {
+                    "origen": "E",
+                    "destino": "K",
+                    "distancia": 5.0,
+                    "riesgo": 0.4142135623730951,
+                    "consumo": 5.0,
+                    "bateria_llegada": 10.365586384832042,
+                    "bateria_restante": 10.365586384832042,
+                    "recarga": false
+                },
+                {
+                    "origen": "K",
+                    "destino": "R2",
+                    "distancia": 4.123105625617661,
+                    "riesgo": 0.5,
+                    "consumo": 4.123105625617661,
+                    "bateria_llegada": 6.242480759214382,
+                    "bateria_restante": 30,
+                    "recarga": true
+                },
+                {
+                    "origen": "R2",
+                    "destino": "O",
+                    "distancia": 3.0,
+                    "riesgo": 0.5,
+                    "consumo": 3.0,
+                    "bateria_llegada": 27.0,
+                    "bateria_restante": 27.0,
+                    "recarga": false
+                },
+                {
+                    "origen": "O",
+                    "destino": "F",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 24.76393202250021,
+                    "bateria_restante": 24.76393202250021,
+                    "recarga": false
+                },
+                {
+                    "origen": "F",
+                    "destino": "G",
+                    "distancia": 3.1622776601683795,
+                    "riesgo": 0.5,
+                    "consumo": 3.1622776601683795,
+                    "bateria_llegada": 21.601654362331832,
+                    "bateria_restante": 21.601654362331832,
+                    "recarga": false
+                },
+                {
+                    "origen": "G",
+                    "destino": "H",
+                    "distancia": 4.0,
+                    "riesgo": 0.5,
+                    "consumo": 4.0,
+                    "bateria_llegada": 17.601654362331832,
+                    "bateria_restante": 17.601654362331832,
+                    "recarga": false
+                },
+                {
+                    "origen": "H",
+                    "destino": "I",
+                    "distancia": 3.1622776601683795,
+                    "riesgo": 0.4142135623730951,
+                    "consumo": 3.1622776601683795,
+                    "bateria_llegada": 14.439376702163452,
+                    "bateria_restante": 14.439376702163452,
+                    "recarga": false
+                },
+                {
+                    "origen": "I",
+                    "destino": "P",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.25,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 12.203308724663662,
+                    "bateria_restante": 12.203308724663662,
+                    "recarga": false
+                },
+                {
+                    "origen": "P",
+                    "destino": "J",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.3090169943749474,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 9.967240747163872,
+                    "bateria_restante": 9.967240747163872,
+                    "recarga": false
+                },
+                {
+                    "origen": "J",
+                    "destino": "L",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.5,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 7.731172769664083,
+                    "bateria_restante": 7.731172769664083,
+                    "recarga": false
+                },
+                {
+                    "origen": "L",
+                    "destino": "A",
+                    "distancia": 3.1622776601683795,
+                    "riesgo": 0.5,
+                    "consumo": 3.1622776601683795,
+                    "bateria_llegada": 4.568895109495703,
+                    "bateria_restante": 4.568895109495703,
+                    "recarga": false
+                }
+            ],
+            "coste": 0.8838185585886992,
+            "iteracion": 1316,
+            "operacion": "inversion_completa"
+        },
+        "mejor_solucion_coste": {
+            "factible": true,
+            "ruta": [
+                "A",
+                "B",
+                "M",
+                "C",
+                "D",
+                "N",
+                "E",
+                "K",
+                "R2",
+                "O",
+                "F",
+                "G",
+                "H",
+                "I",
+                "P",
+                "J",
+                "L",
+                "A"
+            ],
+            "distancia_total": 49.188624131289906,
+            "riesgo_total": 7.054110785787803,
+            "consumo_total": 49.188624131289906,
+            "bateria_restante": 4.568895109495703,
+            "numero_recargas": 1,
+            "trayectos": [
+                {
+                    "origen": "A",
+                    "destino": "B",
+                    "distancia": 3.0,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 3.0,
+                    "bateria_llegada": 27.0,
+                    "bateria_restante": 27.0,
+                    "recarga": false
+                },
+                {
+                    "origen": "B",
+                    "destino": "M",
+                    "distancia": 2.0,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 2.0,
+                    "bateria_llegada": 25.0,
+                    "bateria_restante": 25.0,
+                    "recarga": false
+                },
+                {
+                    "origen": "M",
+                    "destino": "C",
+                    "distancia": 2.0,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 2.0,
+                    "bateria_llegada": 23.0,
+                    "bateria_restante": 23.0,
+                    "recarga": false
+                },
+                {
+                    "origen": "C",
+                    "destino": "D",
+                    "distancia": 3.1622776601683795,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 3.1622776601683795,
+                    "bateria_llegada": 19.837722339831622,
+                    "bateria_restante": 19.837722339831622,
+                    "recarga": false
+                },
+                {
+                    "origen": "D",
+                    "destino": "N",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.5,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 17.601654362331832,
+                    "bateria_restante": 17.601654362331832,
+                    "recarga": false
+                },
+                {
+                    "origen": "N",
+                    "destino": "E",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.5,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 15.365586384832042,
+                    "bateria_restante": 15.365586384832042,
+                    "recarga": false
+                },
+                {
+                    "origen": "E",
+                    "destino": "K",
+                    "distancia": 5.0,
+                    "riesgo": 0.4142135623730951,
+                    "consumo": 5.0,
+                    "bateria_llegada": 10.365586384832042,
+                    "bateria_restante": 10.365586384832042,
+                    "recarga": false
+                },
+                {
+                    "origen": "K",
+                    "destino": "R2",
+                    "distancia": 4.123105625617661,
+                    "riesgo": 0.5,
+                    "consumo": 4.123105625617661,
+                    "bateria_llegada": 6.242480759214382,
+                    "bateria_restante": 30,
+                    "recarga": true
+                },
+                {
+                    "origen": "R2",
+                    "destino": "O",
+                    "distancia": 3.0,
+                    "riesgo": 0.5,
+                    "consumo": 3.0,
+                    "bateria_llegada": 27.0,
+                    "bateria_restante": 27.0,
+                    "recarga": false
+                },
+                {
+                    "origen": "O",
+                    "destino": "F",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.3333333333333333,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 24.76393202250021,
+                    "bateria_restante": 24.76393202250021,
+                    "recarga": false
+                },
+                {
+                    "origen": "F",
+                    "destino": "G",
+                    "distancia": 3.1622776601683795,
+                    "riesgo": 0.5,
+                    "consumo": 3.1622776601683795,
+                    "bateria_llegada": 21.601654362331832,
+                    "bateria_restante": 21.601654362331832,
+                    "recarga": false
+                },
+                {
+                    "origen": "G",
+                    "destino": "H",
+                    "distancia": 4.0,
+                    "riesgo": 0.5,
+                    "consumo": 4.0,
+                    "bateria_llegada": 17.601654362331832,
+                    "bateria_restante": 17.601654362331832,
+                    "recarga": false
+                },
+                {
+                    "origen": "H",
+                    "destino": "I",
+                    "distancia": 3.1622776601683795,
+                    "riesgo": 0.4142135623730951,
+                    "consumo": 3.1622776601683795,
+                    "bateria_llegada": 14.439376702163452,
+                    "bateria_restante": 14.439376702163452,
+                    "recarga": false
+                },
+                {
+                    "origen": "I",
+                    "destino": "P",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.25,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 12.203308724663662,
+                    "bateria_restante": 12.203308724663662,
+                    "recarga": false
+                },
+                {
+                    "origen": "P",
+                    "destino": "J",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.3090169943749474,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 9.967240747163872,
+                    "bateria_restante": 9.967240747163872,
+                    "recarga": false
+                },
+                {
+                    "origen": "J",
+                    "destino": "L",
+                    "distancia": 2.23606797749979,
+                    "riesgo": 0.5,
+                    "consumo": 2.23606797749979,
+                    "bateria_llegada": 7.731172769664083,
+                    "bateria_restante": 7.731172769664083,
+                    "recarga": false
+                },
+                {
+                    "origen": "L",
+                    "destino": "A",
+                    "distancia": 3.1622776601683795,
+                    "riesgo": 0.5,
+                    "consumo": 3.1622776601683795,
+                    "bateria_llegada": 4.568895109495703,
+                    "bateria_restante": 4.568895109495703,
+                    "recarga": false
+                }
+            ],
+            "coste": 0.8838185585886992,
+            "iteracion": 1080,
+            "operacion": "intercambio"
+        },
+        "coste_inicial": 1.0,
+        "coste_final": 0.8838185585886992,
+        "mejor_coste": 0.8838185585886992,
+        "iteraciones": 1350,
+        "niveles_temperatura": 135,
+        "candidatos_disponibles": 138451,
+        "descartes_geometricos": 590695,
+        "vecinos_evaluados": 2513,
+        "vecinos_descartados": 1163,
+        "vecinos_factibles": 1350,
+        "iteraciones_sin_vecino": 0,
+        "soluciones_encontradas": 1351,
+        "soluciones_mejores_aceptadas": 326,
+        "soluciones_iguales_aceptadas": 58,
+        "soluciones_peores_aceptadas": 326,
+        "soluciones_rechazadas": 640,
+        "temperatura_inicial": 1.0,
+        "temperatura_final": 0.0009833015279105794,
+        "temperatura_minima": 0.001,
+        "factor_enfriamiento": 0.95,
+        "iteraciones_por_temperatura": 10,
+        "peso_distancia": 0.4,
+        "peso_riesgo": 0.4,
+        "peso_recargas": 0.2,
+        "maximo_recargas": 4,
+        "semilla": 42,
+        "historial": [
+            {
+                "iteracion": 10,
+                "temperatura": 1.0,
+                "coste_actual": 1.5680920190947476,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 20,
+                "temperatura": 0.95,
+                "coste_actual": 1.6072489376201586,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 30,
+                "temperatura": 0.9025,
+                "coste_actual": 1.697967499581484,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 40,
+                "temperatura": 0.8573749999999999,
+                "coste_actual": 1.6889555528471978,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 50,
+                "temperatura": 0.8145062499999999,
+                "coste_actual": 1.655373457664334,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 60,
+                "temperatura": 0.7737809374999999,
+                "coste_actual": 1.7080283768149944,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 70,
+                "temperatura": 0.7350918906249998,
+                "coste_actual": 1.636392534262583,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 80,
+                "temperatura": 0.6983372960937497,
+                "coste_actual": 1.46276143647661,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 90,
+                "temperatura": 0.6634204312890623,
+                "coste_actual": 1.647445565577807,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 100,
+                "temperatura": 0.6302494097246091,
+                "coste_actual": 1.4861168350919978,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 110,
+                "temperatura": 0.5987369392383786,
+                "coste_actual": 1.659376261340174,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 120,
+                "temperatura": 0.5688000922764596,
+                "coste_actual": 1.7631499918023192,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 130,
+                "temperatura": 0.5403600876626365,
+                "coste_actual": 1.619898461755506,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 140,
+                "temperatura": 0.5133420832795047,
+                "coste_actual": 1.508272640080935,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 150,
+                "temperatura": 0.48767497911552943,
+                "coste_actual": 1.591174520039253,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 160,
+                "temperatura": 0.46329123015975293,
+                "coste_actual": 1.5840083410655859,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 170,
+                "temperatura": 0.44012666865176525,
+                "coste_actual": 1.5781698046358748,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 180,
+                "temperatura": 0.41812033521917696,
+                "coste_actual": 1.579605305012664,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 190,
+                "temperatura": 0.3972143184582181,
+                "coste_actual": 1.7066332440056082,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 200,
+                "temperatura": 0.37735360253530714,
+                "coste_actual": 1.6581493876771791,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 210,
+                "temperatura": 0.35848592240854177,
+                "coste_actual": 1.643472889616556,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 220,
+                "temperatura": 0.34056162628811465,
+                "coste_actual": 1.5945445386224302,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 230,
+                "temperatura": 0.3235335449737089,
+                "coste_actual": 1.6081072981231923,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 240,
+                "temperatura": 0.30735686772502346,
+                "coste_actual": 1.6191112528167033,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 250,
+                "temperatura": 0.2919890243387723,
+                "coste_actual": 1.6384331383981396,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 260,
+                "temperatura": 0.27738957312183365,
+                "coste_actual": 1.564912656256297,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 270,
+                "temperatura": 0.263520094465742,
+                "coste_actual": 1.6765997698630848,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 280,
+                "temperatura": 0.25034408974245487,
+                "coste_actual": 1.6385857070180898,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 290,
+                "temperatura": 0.2378268852553321,
+                "coste_actual": 1.6524629250380638,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 300,
+                "temperatura": 0.2259355409925655,
+                "coste_actual": 1.623314813830599,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 310,
+                "temperatura": 0.2146387639429372,
+                "coste_actual": 1.581359076765132,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 320,
+                "temperatura": 0.20390682574579033,
+                "coste_actual": 1.4955927102781685,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 330,
+                "temperatura": 0.1937114844585008,
+                "coste_actual": 1.65671032284571,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 340,
+                "temperatura": 0.18402591023557577,
+                "coste_actual": 1.6814795248920822,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 350,
+                "temperatura": 0.17482461472379698,
+                "coste_actual": 1.698301802565323,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 360,
+                "temperatura": 0.16608338398760714,
+                "coste_actual": 1.720599726712822,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 370,
+                "temperatura": 0.15777921478822676,
+                "coste_actual": 1.6008210011790487,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 380,
+                "temperatura": 0.14989025404881542,
+                "coste_actual": 1.5726563784074337,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 390,
+                "temperatura": 0.14239574134637464,
+                "coste_actual": 1.4126612284801126,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 400,
+                "temperatura": 0.1352759542790559,
+                "coste_actual": 1.5514564601586767,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 410,
+                "temperatura": 0.1285121565651031,
+                "coste_actual": 1.706121173161136,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 420,
+                "temperatura": 0.12208654873684793,
+                "coste_actual": 1.5769932531662736,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 430,
+                "temperatura": 0.11598222130000553,
+                "coste_actual": 1.6631731650952708,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 440,
+                "temperatura": 0.11018311023500525,
+                "coste_actual": 1.560295521850538,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 450,
+                "temperatura": 0.10467395472325498,
+                "coste_actual": 1.682911582909345,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 460,
+                "temperatura": 0.09944025698709223,
+                "coste_actual": 1.6735794019485843,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 470,
+                "temperatura": 0.09446824413773762,
+                "coste_actual": 1.570025307419376,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 480,
+                "temperatura": 0.08974483193085074,
+                "coste_actual": 1.4038591868367323,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 490,
+                "temperatura": 0.0852575903343082,
+                "coste_actual": 1.490002502718433,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 500,
+                "temperatura": 0.08099471081759278,
+                "coste_actual": 1.5422175975658692,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 510,
+                "temperatura": 0.07694497527671314,
+                "coste_actual": 1.6445286101270753,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 520,
+                "temperatura": 0.07309772651287748,
+                "coste_actual": 1.5845226369400622,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 530,
+                "temperatura": 0.0694428401872336,
+                "coste_actual": 1.5369152409875624,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 540,
+                "temperatura": 0.0659706981778719,
+                "coste_actual": 1.5443182348398077,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 550,
+                "temperatura": 0.0626721632689783,
+                "coste_actual": 1.4150259821105537,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 560,
+                "temperatura": 0.059538555105529384,
+                "coste_actual": 1.4050121192655318,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 570,
+                "temperatura": 0.05656162735025291,
+                "coste_actual": 1.5284182687947494,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 580,
+                "temperatura": 0.053733545982740265,
+                "coste_actual": 1.4629423643889163,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 590,
+                "temperatura": 0.05104686868360325,
+                "coste_actual": 1.4849771597571557,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 600,
+                "temperatura": 0.04849452524942309,
+                "coste_actual": 1.655453847340758,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 610,
+                "temperatura": 0.04606979898695193,
+                "coste_actual": 1.622226910397655,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 620,
+                "temperatura": 0.04376630903760433,
+                "coste_actual": 1.6113283878854436,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 630,
+                "temperatura": 0.041577993585724116,
+                "coste_actual": 1.6106619655500487,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 640,
+                "temperatura": 0.03949909390643791,
+                "coste_actual": 1.6409485890132363,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 650,
+                "temperatura": 0.03752413921111601,
+                "coste_actual": 1.585275755113087,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 660,
+                "temperatura": 0.03564793225056021,
+                "coste_actual": 1.4861689556685207,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 670,
+                "temperatura": 0.0338655356380322,
+                "coste_actual": 1.5178658781897092,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 680,
+                "temperatura": 0.032172258856130585,
+                "coste_actual": 1.386112494970707,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 690,
+                "temperatura": 0.030563645913324056,
+                "coste_actual": 1.3741104015731012,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 700,
+                "temperatura": 0.029035463617657853,
+                "coste_actual": 1.419039274185489,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 710,
+                "temperatura": 0.027583690436774957,
+                "coste_actual": 1.4155827645419539,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 720,
+                "temperatura": 0.02620450591493621,
+                "coste_actual": 1.3955730291147355,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 730,
+                "temperatura": 0.0248942806191894,
+                "coste_actual": 1.3703797945325706,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 740,
+                "temperatura": 0.023649566588229927,
+                "coste_actual": 1.3730861287255662,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 750,
+                "temperatura": 0.022467088258818428,
+                "coste_actual": 1.3982388919789985,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 760,
+                "temperatura": 0.021343733845877507,
+                "coste_actual": 1.387808233540709,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 770,
+                "temperatura": 0.02027654715358363,
+                "coste_actual": 1.1883355637892443,
+                "mejor_coste": 1.0,
+                "total_pareto": 2
+            },
+            {
+                "iteracion": 780,
+                "temperatura": 0.019262719795904448,
+                "coste_actual": 1.1841535599466786,
+                "mejor_coste": 1.0,
+                "total_pareto": 4
+            },
+            {
+                "iteracion": 790,
+                "temperatura": 0.018299583806109226,
+                "coste_actual": 1.1109148270431966,
+                "mejor_coste": 1.0,
+                "total_pareto": 4
+            },
+            {
+                "iteracion": 800,
+                "temperatura": 0.017384604615803764,
+                "coste_actual": 1.1021713294761255,
+                "mejor_coste": 1.0,
+                "total_pareto": 4
+            },
+            {
+                "iteracion": 810,
+                "temperatura": 0.016515374385013576,
+                "coste_actual": 1.0870903304751327,
+                "mejor_coste": 1.0,
+                "total_pareto": 4
+            },
+            {
+                "iteracion": 820,
+                "temperatura": 0.015689605665762895,
+                "coste_actual": 1.0790347295580316,
+                "mejor_coste": 1.0,
+                "total_pareto": 4
+            },
+            {
+                "iteracion": 830,
+                "temperatura": 0.01490512538247475,
+                "coste_actual": 1.08300836160489,
+                "mejor_coste": 1.0,
+                "total_pareto": 4
+            },
+            {
+                "iteracion": 840,
+                "temperatura": 0.014159869113351011,
+                "coste_actual": 1.0568548527576485,
+                "mejor_coste": 1.0,
+                "total_pareto": 5
+            },
+            {
+                "iteracion": 850,
+                "temperatura": 0.01345187565768346,
+                "coste_actual": 1.097195555381183,
+                "mejor_coste": 1.0,
+                "total_pareto": 5
+            },
+            {
+                "iteracion": 860,
+                "temperatura": 0.012779281874799287,
+                "coste_actual": 1.1537540333063838,
+                "mejor_coste": 1.0,
+                "total_pareto": 5
+            },
+            {
+                "iteracion": 870,
+                "temperatura": 0.012140317781059323,
+                "coste_actual": 1.1234674098431963,
+                "mejor_coste": 1.0,
+                "total_pareto": 5
+            },
+            {
+                "iteracion": 880,
+                "temperatura": 0.011533301892006355,
+                "coste_actual": 1.1095384484512136,
+                "mejor_coste": 1.0,
+                "total_pareto": 5
+            },
+            {
+                "iteracion": 890,
+                "temperatura": 0.010956636797406038,
+                "coste_actual": 1.0708025476989909,
+                "mejor_coste": 1.0,
+                "total_pareto": 7
+            },
+            {
+                "iteracion": 900,
+                "temperatura": 0.010408804957535735,
+                "coste_actual": 1.0708025476989909,
+                "mejor_coste": 1.0,
+                "total_pareto": 7
+            },
+            {
+                "iteracion": 910,
+                "temperatura": 0.009888364709658948,
+                "coste_actual": 1.0665090413702167,
+                "mejor_coste": 1.0,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 920,
+                "temperatura": 0.009393946474176,
+                "coste_actual": 1.0665090413702167,
+                "mejor_coste": 1.0,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 930,
+                "temperatura": 0.0089242491504672,
+                "coste_actual": 1.0595672315253395,
+                "mejor_coste": 1.0,
+                "total_pareto": 5
+            },
+            {
+                "iteracion": 940,
+                "temperatura": 0.008478036692943839,
+                "coste_actual": 1.0332341451596745,
+                "mejor_coste": 1.0,
+                "total_pareto": 3
+            },
+            {
+                "iteracion": 950,
+                "temperatura": 0.008054134858296647,
+                "coste_actual": 0.9041422848106078,
+                "mejor_coste": 0.9041422848106078,
+                "total_pareto": 3
+            },
+            {
+                "iteracion": 960,
+                "temperatura": 0.0076514281153818135,
+                "coste_actual": 0.8943658633506464,
+                "mejor_coste": 0.8943658633506464,
+                "total_pareto": 4
+            },
+            {
+                "iteracion": 970,
+                "temperatura": 0.0072688567096127225,
+                "coste_actual": 0.8943658633506464,
+                "mejor_coste": 0.8943658633506464,
+                "total_pareto": 4
+            },
+            {
+                "iteracion": 980,
+                "temperatura": 0.006905413874132086,
+                "coste_actual": 0.8943658633506464,
+                "mejor_coste": 0.8943658633506464,
+                "total_pareto": 4
+            },
+            {
+                "iteracion": 990,
+                "temperatura": 0.006560143180425482,
+                "coste_actual": 0.9164480050744422,
+                "mejor_coste": 0.8943658633506464,
+                "total_pareto": 4
+            },
+            {
+                "iteracion": 1000,
+                "temperatura": 0.0062321360214042075,
+                "coste_actual": 0.8969622281294712,
+                "mejor_coste": 0.8943658633506464,
+                "total_pareto": 4
+            },
+            {
+                "iteracion": 1010,
+                "temperatura": 0.005920529220333997,
+                "coste_actual": 0.8969622281294712,
+                "mejor_coste": 0.8943658633506464,
+                "total_pareto": 4
+            },
+            {
+                "iteracion": 1020,
+                "temperatura": 0.0056245027593172965,
+                "coste_actual": 0.8969622281294712,
+                "mejor_coste": 0.8943658633506464,
+                "total_pareto": 4
+            },
+            {
+                "iteracion": 1030,
+                "temperatura": 0.005343277621351432,
+                "coste_actual": 0.8969622281294712,
+                "mejor_coste": 0.8943658633506464,
+                "total_pareto": 4
+            },
+            {
+                "iteracion": 1040,
+                "temperatura": 0.0050761137402838595,
+                "coste_actual": 0.8995273885089502,
+                "mejor_coste": 0.8943658633506464,
+                "total_pareto": 4
+            },
+            {
+                "iteracion": 1050,
+                "temperatura": 0.004822308053269666,
+                "coste_actual": 0.8943658633506464,
+                "mejor_coste": 0.8943658633506464,
+                "total_pareto": 4
+            },
+            {
+                "iteracion": 1060,
+                "temperatura": 0.004581192650606183,
+                "coste_actual": 0.8943658633506464,
+                "mejor_coste": 0.8943658633506464,
+                "total_pareto": 4
+            },
+            {
+                "iteracion": 1070,
+                "temperatura": 0.0043521330180758735,
+                "coste_actual": 0.8943658633506464,
+                "mejor_coste": 0.8943658633506464,
+                "total_pareto": 4
+            },
+            {
+                "iteracion": 1080,
+                "temperatura": 0.0041345263671720795,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 5
+            },
+            {
+                "iteracion": 1090,
+                "temperatura": 0.003927800048813475,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 5
+            },
+            {
+                "iteracion": 1100,
+                "temperatura": 0.0037314100463728015,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 5
+            },
+            {
+                "iteracion": 1110,
+                "temperatura": 0.0035448395440541612,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 5
+            },
+            {
+                "iteracion": 1120,
+                "temperatura": 0.003367597566851453,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 5
+            },
+            {
+                "iteracion": 1130,
+                "temperatura": 0.00319921768850888,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 5
+            },
+            {
+                "iteracion": 1140,
+                "temperatura": 0.003039256804083436,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 5
+            },
+            {
+                "iteracion": 1150,
+                "temperatura": 0.0028872939638792637,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 5
+            },
+            {
+                "iteracion": 1160,
+                "temperatura": 0.0027429292656853004,
+                "coste_actual": 0.8865197185050956,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 5
+            },
+            {
+                "iteracion": 1170,
+                "temperatura": 0.0026057828024010354,
+                "coste_actual": 0.8865197185050956,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 1180,
+                "temperatura": 0.0024754936622809836,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 1190,
+                "temperatura": 0.002351718979166934,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 1200,
+                "temperatura": 0.0022341330302085875,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 1210,
+                "temperatura": 0.002122426378698158,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 1220,
+                "temperatura": 0.0020163050597632503,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 1230,
+                "temperatura": 0.0019154898067750877,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 1240,
+                "temperatura": 0.0018197153164363333,
+                "coste_actual": 0.8865197185050956,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 1250,
+                "temperatura": 0.0017287295506145165,
+                "coste_actual": 0.8865197185050956,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 1260,
+                "temperatura": 0.0016422930730837905,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 1270,
+                "temperatura": 0.0015601784194296008,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 1280,
+                "temperatura": 0.0014821694984581207,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 1290,
+                "temperatura": 0.0014080610235352145,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 1300,
+                "temperatura": 0.0013376579723584536,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 1310,
+                "temperatura": 0.0012707750737405309,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 1320,
+                "temperatura": 0.0012072363200535043,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 1330,
+                "temperatura": 0.001146874504050829,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 1340,
+                "temperatura": 0.0010895307788482875,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 6
+            },
+            {
+                "iteracion": 1350,
+                "temperatura": 0.001035054239905873,
+                "coste_actual": 0.8838185585886992,
+                "mejor_coste": 0.8838185585886992,
+                "total_pareto": 6
+            }
+        ],
+        "tiempo_inicializacion": 4.475660800002515,
+        "tiempo_busqueda": 2.6438925999973435,
+        "tiempo_segundos": 7.119578099998762,
+        "tiempo_ms": 7119.578099998762,
+        "memoria_actual_kib": 240.453125,
+        "memoria_pico_kib": 397.3671875,
+        "tiempo_con_tracemalloc_ms": 19536.39190000831,
+        "factor_sobrecarga_tracemalloc": 2.7440378665151113,
+        "nodos_explorados_medicion_memoria": null,
+        "busqueda_completa_medicion_memoria": null,
+        "tiempo_agotado_medicion_memoria": null,
+        "factible_medicion_memoria": true,
+        "total_pareto_medicion_memoria": 6,
+        "metodologia_medicion": "Tiempo y memoria en ejecuciones separadas"
+    }
+}

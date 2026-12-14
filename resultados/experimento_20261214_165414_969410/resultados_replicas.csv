@@ -1,4 +1,0 @@
-﻿destinos;algoritmo;replica;semilla;factible;tiempo_ms;memoria_pico_kib;distancia_minima;riesgo_minimo;recargas_minimas;riesgo_mejor_distancia;recargas_mejor_distancia;total_pareto;soluciones_encontradas;busqueda_completa;tiempo_agotado;tiempo_inicializacion_ms;tiempo_busqueda_ms
-10;exact_bb;1;;True;999.7691000025952;1450.361328125;45.98897673153077;4.707664988459826;1;4.755478107871032;1;2;25;True;False;;
-10;geo_heuristic;1;42;True;4616.556499997387;57.7177734375;45.98897673153077;4.755478107871031;1;4.755478107871031;1;1;14;;;;
-10;metaheuristic;1;42;True;8339.680500008399;119.7578125;45.98897673153077;4.707664988459826;1;4.755478107871031;1;2;1351;;;4886.647799998173;3452.9348999931244
