@@ -94,9 +94,9 @@
                     <input type="checkbox"
                            name="algoritmo"
                            value="metaheuristic"
-                           disabled>
+                           checked>
 
-                    Metaheurística
+                    Simulated Annealing
 
                 </label>
 
@@ -193,7 +193,7 @@
                             </tr>
 
                             <tr data-algoritmo="metaheuristic">
-                                <td>Metaheurística</td>
+                                <td>Simulated Annealing</td>
                                 <td>-</td>
                                 <td>-</td>
                                 <td>-</td>
@@ -244,6 +244,7 @@
                         <div id="leyenda-pareto" class="leyenda-pareto" hidden>
                             <span class="leyenda-bb">● Branch-and-Bound</span>
                             <span class="leyenda-hg">● Heurística geométrica</span>
+                            <span class="leyenda-sa">● Simulated Annealing</span>
                         </div>
                     </div>
 
@@ -274,72 +275,127 @@
                         <tbody id="tabla-pareto"></tbody>
                             
                         </table>
-                            <!-- ESTADISTICAS DE RAMIFICACION Y PODA -->
 
-                            <div id="estadisticas-bb" hidden>
+                    </div>
 
-                                <h3>Estadísticas de Branch-and-Bound</h3>
+                </div>
 
-                                <div class="tabla-medicion">
+                <!-- Estadisticas independientes debajo de Pareto -->
+                <div class="contenedor-estadisticas">
+                    <!-- ESTADISTICAS DE RAMIFICACION Y PODA -->
 
-                                    <table>
+                    <div id="estadisticas-bb" hidden>
 
-                                        <thead>
+                        <h3>Estadísticas de Branch-and-Bound</h3>
 
-                                            <tr>
-                                                <th>Indicador</th>
-                                                <th>Resultado</th>
-                                            </tr>
+                        <div class="tabla-medicion">
 
-                                        </thead>
+                            <table>
 
-                                        <tbody id="tabla-estadisticas-bb"></tbody>
+                                <thead>
 
-                                    </table>
+                                    <tr>
+                                        <th>Indicador</th>
+                                        <th>Resultado</th>
+                                    </tr>
 
-                                </div>
+                                </thead>
 
-                                <p id="estado-busqueda-bb" class="nota"></p>
+                                <tbody id="tabla-estadisticas-bb"></tbody>
 
-                            </div>
+                            </table>
 
-                            <!-- ESTADISTICAS DE LA HEURISTICA GEOMETRICA -->
+                        </div>
 
-                            <div id="estadisticas-hg" hidden>
+                        <p id="estado-busqueda-bb" class="nota"></p>
 
-                                <h3>Estadísticas de la heurística geométrica</h3>
+                    </div>
 
-                                <div class="tabla-medicion">
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th>Indicador</th>
-                                                <th>Resultado</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="tabla-estadisticas-hg"></tbody>
-                                    </table>
-                                </div>
+                    <!-- ESTADISTICAS DE LA HEURISTICA GEOMETRICA -->
 
-                                <h3>Resultados por ponderación</h3>
+                    <div id="estadisticas-hg" hidden>
 
-                                <div class="tabla-medicion">
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th>Alfa</th>
-                                                <th>Intentos</th>
-                                                <th>Factibles</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="tabla-ponderaciones-hg"></tbody>
-                                    </table>
-                                </div>
+                        <h3>Estadísticas de la heurística geométrica</h3>
 
-                                <p id="estado-busqueda-hg" class="nota"></p>
+                        <div class="tabla-medicion">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Indicador</th>
+                                        <th>Resultado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-estadisticas-hg"></tbody>
+                            </table>
+                        </div>
 
-                            </div>
+                        <h3>Resultados por ponderación</h3>
 
+                        <div class="tabla-medicion">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Alfa</th>
+                                        <th>Intentos</th>
+                                        <th>Factibles</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-ponderaciones-hg"></tbody>
+                            </table>
+                        </div>
+
+                        <p id="estado-busqueda-hg" class="nota"></p>
+
+                    </div>
+
+                    <!-- ESTADISTICAS DE SIMULATED ANNEALING -->
+
+                    <div id="estadisticas-sa" hidden>
+
+                        <h3>Estadísticas de Simulated Annealing</h3>
+
+                        <div class="tabla-medicion">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Indicador</th>
+                                        <th>Resultado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-estadisticas-sa"></tbody>
+                            </table>
+                        </div>
+
+                        <p id="estado-busqueda-sa" class="nota"></p>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EVOLUCION DEL RECOCIDO SIMULADO -->
+
+        <section id="evolucion-sa" hidden>
+
+            <h2 class="cabecera-resultados">
+                Evolución de Simulated Annealing
+            </h2>
+
+            <div class="panel resultado-metrica">
+
+                <div class="contenedor-pareto">
+
+                    <div>
+                        <h3>Evolución de la temperatura</h3>
+                        <div id="grafica-temperatura-sa"></div>
+                    </div>
+
+                    <div>
+                        <h3>Evolución del coste</h3>
+                        <div id="grafica-coste-sa"></div>
                     </div>
 
                 </div>

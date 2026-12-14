@@ -763,3 +763,109 @@ figure > div {
     font-size: 0.9rem;
     margin-bottom: 10px;
 }
+
+/* =====================================================
+   SIMULATED ANNEALING Y DISTRIBUCION DE ESTADISTICAS
+   ===================================================== */
+
+.color-sa, .leyenda-sa, .solucion-sa {
+    color: #9333ea;
+}
+
+.solucion-sa {
+    font-weight: 600;
+}
+
+.punto-sa, .boton-sa {
+    background-color: #9333ea;
+}
+
+.boton-sa {
+    color: white;
+}
+
+.boton-sa:hover:not(:disabled) {
+    background-color: #7e22ce;
+}
+
+.boton-hg:hover:not(:disabled) {
+    background-color: #19763f;
+}
+
+#configuracion input[value="geo_heuristic"] {
+    accent-color: #219653;
+}
+
+#configuracion input[value="metaheuristic"] {
+    accent-color: #9333ea;
+}
+
+/* Dejamos la grafica y las soluciones en la primera fila */
+.contenedor-pareto > * {
+    min-width: 0;
+}
+
+/* Colocamos las estadisticas debajo en tres columnas */
+.contenedor-estadisticas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+#estadisticas-bb,
+#estadisticas-hg,
+#estadisticas-sa {
+    min-width: 0;
+    margin-top: 20px;
+    padding: 14px;
+    border: 1px solid #dce7ef;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+#estadisticas-bb { border-top: 3px solid #2E74B5; }
+#estadisticas-hg { border-top: 3px solid #219653; }
+#estadisticas-sa { border-top: 3px solid #9333ea; }
+
+#estadisticas-sa h3 {
+    color: #9333ea;
+    margin-bottom: 12px;
+}
+
+#estadisticas-hg .tabla-medicion + h3 {
+    margin-top: 18px;
+}
+
+#estado-busqueda-sa {
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.contenedor-estadisticas table {
+    background: white;
+}
+
+.contenedor-estadisticas td:last-child {
+    white-space: nowrap;
+}
+
+/* Las graficas se adaptan al espacio disponible */
+#grafica-temperatura-sa svg,
+#grafica-coste-sa svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 1200px) {
+    .contenedor-estadisticas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .contenedor-estadisticas {
+        grid-template-columns: 1fr;
+    }
+}

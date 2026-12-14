@@ -404,7 +404,7 @@ function mostrarDatosRuta(datos) {
     const etiqueta = document.getElementById("algoritmo-ruta");
     etiqueta.hidden = !datos.identificador_ruta;
     etiqueta.textContent = datos.identificador_ruta || "";
-    etiqueta.className = "nota " + (datos.codigo_algoritmo === "geo_heuristic" ? "color-hg" : "color-bb");
+    etiqueta.className = "nota " + (algoritmos[datos.codigo_algoritmo] ? "color-" + algoritmos[datos.codigo_algoritmo].clase : "");
 
     tablaMetricasRuta.replaceChildren();
     tablaTrayectos.replaceChildren();
@@ -894,7 +894,8 @@ const opcionRutaAlgoritmo = document.getElementById("opcion-ruta-algoritmo");
 // Guardamos las soluciones para no volver a ejecutar el algoritmo
 const algoritmos = {
     exact_bb: { nombre: "Branch-and-Bound", prefijo: "BB", clase: "bb", color: "#2E74B5" },
-    geo_heuristic: { nombre: "Heurística geométrica", prefijo: "HG", clase: "hg", color: "#219653" }
+    geo_heuristic: { nombre: "Heurística geométrica", prefijo: "HG", clase: "hg", color: "#219653" },
+    metaheuristic: { nombre: "Simulated Annealing", prefijo: "SA", clase: "sa", color: "#9333ea" }
 };
 let resultadosAlgoritmos = {};
 let solucionSeleccionada = null;
@@ -919,12 +920,15 @@ function limpiarResultados() {
     panelPareto.hidden = true;
     document.getElementById("leyenda-pareto").hidden = true;
     document.getElementById("algoritmo-ruta").hidden = true;
-    for (const id of ["bb", "hg"]) {
+    for (const id of ["bb", "hg", "sa"]) {
         document.getElementById("estadisticas-" + id).hidden = true;
         document.getElementById("tabla-estadisticas-" + id).replaceChildren();
         document.getElementById("estado-busqueda-" + id).textContent = "";
     }
     document.getElementById("tabla-ponderaciones-hg").replaceChildren();
+    document.getElementById("evolucion-sa").hidden = true;
+    document.getElementById("grafica-temperatura-sa").replaceChildren();
+    document.getElementById("grafica-coste-sa").replaceChildren();
     tablaPareto.replaceChildren();
     resumenPareto.textContent = "";
     document.getElementById("grafica-pareto").replaceChildren();
@@ -990,8 +994,10 @@ async function ejecutarAlgoritmos() {
                 mostrarResultados(resultado, codigo);
                 if (codigo === "exact_bb") {
                     mostrarEstadisticasBB(resultado);
-                } else {
+                } else if (codigo === "geo_heuristic") {
                     mostrarEstadisticasHG(resultado);
+                } else if (codigo === "metaheuristic") {
+                    mostrarEstadisticasSA(resultado);
                 }
             } catch (error) {
                 errores.push(algoritmos[codigo].nombre + ": " + error.message);
@@ -1219,11 +1225,15 @@ function dibujarGraficaPareto(soluciones) {
         const x = calcularX(grupo[0].distancia_total);
         const y = calcularY(grupo[0].riesgo_total);
         const codigos = [...new Set(grupo.map(s => s.codigo))];
-        const circulo = crearElemento("circle", {
-            cx: x, cy: y, r: 6, fill: algoritmos[codigos[0]].color,
-            stroke: codigos.length > 1 ? algoritmos[codigos[1]].color : "none",
-            "stroke-width": codigos.length > 1 ? 4 : 0
-        });
+        // Dibujamos circulos concentricos para mostrar hasta tres algoritmos
+        const circulo = crearElemento("g", {});
+        for (let i = codigos.length - 1; i >= 0; i--) {
+            const anillo = crearElemento("circle", {
+                cx: x, cy: y, r: 6 + i * 4,
+                fill: algoritmos[codigos[i]].color
+            });
+            circulo.appendChild(anillo);
+        }
         const detalle = document.createElementNS(espacioSVG, "title");
         detalle.textContent = grupo.map(s => s.etiqueta +
             " | Distancia: " + s.distancia_total.toFixed(2) +
@@ -1231,7 +1241,7 @@ function dibujarGraficaPareto(soluciones) {
             " | Recargas: " + s.numero_recargas).join("\n");
         circulo.appendChild(detalle);
         crearElemento("text", {
-            x: x + (x > ancho / 2 ? -10 : 10), y: y - 10,
+            x: x + (x > ancho / 2 ? -10 : 10), y: y - (10 + (codigos.length - 1) * 4),
             "text-anchor": x > ancho / 2 ? "end" : "start",
             "font-size": 11, fill: "#435b63"
         }, grupo.map(s => s.etiqueta).join(" / "));
@@ -1379,7 +1389,7 @@ selectorInstancia.addEventListener("change", async function () {
     await visualizarEscenario();
 });
 
-// Habilitamos los dos algoritmos que ya tenemos implementados
+// Habilitamos los tres algoritmos que ya tenemos implementados
 document.querySelectorAll('input[name="algoritmo"]').forEach(function (opcion) {
     if (!algoritmos[opcion.value]) {
         opcion.checked = false;
@@ -1505,4 +1515,160 @@ function mostrarEstadisticasHG(resultado) {
     mensaje.textContent = resultado.factible ? "Intentos completados. Frente aproximado" : "Intentos completados sin rutas factibles";
     mensaje.style.color = resultado.factible ? "green" : "#d97706";
     document.getElementById("estadisticas-hg").hidden = false;
+}
+
+
+// =====================================================
+// MOSTRAR LAS ESTADISTICAS DE SIMULATED ANNEALING
+// =====================================================
+
+function mostrarEstadisticasSA(resultado) {
+
+    const tabla = document.getElementById("tabla-estadisticas-sa");
+    const mensaje = document.getElementById("estado-busqueda-sa");
+    tabla.replaceChildren();
+
+    const estadisticas = [
+        ["Semilla", resultado.semilla],
+        ["Iteraciones", resultado.iteraciones],
+        ["Niveles de temperatura", resultado.niveles_temperatura],
+        ["Candidatos geometricos acumulados", resultado.candidatos_disponibles],
+        ["Descartes geometricos", resultado.descartes_geometricos],
+        ["Vecinos evaluados", resultado.vecinos_evaluados],
+        ["Vecinos descartados", resultado.vecinos_descartados],
+        ["Vecinos factibles", resultado.vecinos_factibles],
+        ["Iteraciones sin vecino", resultado.iteraciones_sin_vecino],
+        ["Mejores aceptadas", resultado.soluciones_mejores_aceptadas],
+        ["Iguales aceptadas", resultado.soluciones_iguales_aceptadas],
+        ["Peores aceptadas", resultado.soluciones_peores_aceptadas],
+        ["Rechazadas por coste", resultado.soluciones_rechazadas],
+        ["Soluciones factibles (incluye repetidas)", resultado.soluciones_encontradas],
+        ["Soluciones no dominadas", resultado.total_pareto],
+        ["Temperatura inicial", resultado.temperatura_inicial],
+        ["Temperatura final", resultado.temperatura_final?.toFixed(7)],
+        ["Factor de enfriamiento", resultado.factor_enfriamiento],
+        ["Coste inicial", resultado.coste_inicial?.toFixed(5)],
+        ["Coste final", resultado.coste_final?.toFixed(5)],
+        ["Mejor coste", resultado.mejor_coste?.toFixed(5)],
+        ["Limite de recargas", resultado.maximo_recargas],
+        ["Inicializacion (ms)", resultado.tiempo_inicializacion == null ? null : (resultado.tiempo_inicializacion * 1000).toFixed(2)],
+        ["Busqueda (ms)", resultado.tiempo_busqueda == null ? null : (resultado.tiempo_busqueda * 1000).toFixed(2)]
+    ];
+
+    for (const [indicador, valor] of estadisticas) {
+        const fila = tabla.insertRow();
+        fila.insertCell().textContent = indicador;
+        fila.insertCell().textContent = valor == null ? "-" : valor.toLocaleString("es-ES");
+    }
+
+    mensaje.textContent = resultado.factible
+        ? "Enfriamiento completado. Frente aproximado"
+        : (resultado.motivo || "No se ha encontrado una ruta inicial factible");
+    mensaje.style.color = resultado.factible ? "green" : "#d97706";
+    document.getElementById("estadisticas-sa").hidden = false;
+
+    // Si no hay solucion inicial tampoco existe historial
+    const historial = resultado.historial || [];
+    document.getElementById("evolucion-sa").hidden = historial.length === 0;
+    if (!historial.length) return;
+
+    dibujarEvolucionSA("grafica-temperatura-sa", historial, [
+        { campo: "temperatura", nombre: "Temperatura", color: "#9333ea" }
+    ], "Temperatura");
+
+    dibujarEvolucionSA("grafica-coste-sa", historial, [
+        { campo: "coste_actual", nombre: "Coste actual", color: "#9333ea" },
+        { campo: "mejor_coste", nombre: "Mejor coste", color: "#219653" }
+    ], "Coste ponderado");
+}
+
+
+// =====================================================
+// DIBUJAR LA EVOLUCION DEL RECOCIDO SIMULADO
+// =====================================================
+
+function dibujarEvolucionSA(id, historial, series, etiquetaY) {
+
+    const contenedor = document.getElementById(id);
+    contenedor.replaceChildren();
+
+    const ancho = 600;
+    const alto = 300;
+    const izquierda = 70;
+    const derecha = 20;
+    const superior = 25;
+    const inferior = 55;
+    const anchoUtil = ancho - izquierda - derecha;
+    const altoUtil = alto - superior - inferior;
+    const espacioSVG = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(espacioSVG, "svg");
+    svg.setAttribute("viewBox", `0 0 ${ancho} ${alto}`);
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", etiquetaY + " por iteracion");
+    svg.style.width = "100%";
+    svg.style.height = "auto";
+
+    // Calculamos los limites utilizando el historial real
+    const valores = historial.flatMap(punto => series.map(serie => punto[serie.campo]));
+    let minimo = Math.min(...valores);
+    let maximo = Math.max(...valores);
+    const margen = Math.max((maximo - minimo) * 0.05, 0.00001);
+    minimo = Math.max(0, minimo - margen);
+    maximo += margen;
+    const ultimaIteracion = Math.max(1, historial[historial.length - 1].iteracion);
+
+    function crearElemento(tipo, atributos, contenido = null) {
+        const elemento = document.createElementNS(espacioSVG, tipo);
+        for (const [nombre, valor] of Object.entries(atributos)) {
+            elemento.setAttribute(nombre, valor);
+        }
+        if (contenido !== null) elemento.textContent = contenido;
+        svg.appendChild(elemento);
+        return elemento;
+    }
+
+    function x(iteracion) {
+        return izquierda + iteracion / ultimaIteracion * anchoUtil;
+    }
+
+    function y(valor) {
+        return superior + (1 - (valor - minimo) / (maximo - minimo)) * altoUtil;
+    }
+
+    // Dibujamos las divisiones de los dos ejes
+    for (let i = 0; i <= 5; i++) {
+        const valor = minimo + (maximo - minimo) * i / 5;
+        const iteracion = Math.round(ultimaIteracion * i / 5);
+        crearElemento("line", { x1: izquierda, y1: y(valor), x2: ancho - derecha, y2: y(valor), stroke: "#dce7ef" });
+        crearElemento("text", { x: izquierda - 8, y: y(valor) + 4, "text-anchor": "end", "font-size": 11 }, valor.toFixed(4));
+        crearElemento("line", { x1: x(iteracion), y1: superior, x2: x(iteracion), y2: alto - inferior, stroke: "#dce7ef" });
+        crearElemento("text", { x: x(iteracion), y: alto - inferior + 20, "text-anchor": "middle", "font-size": 11 }, iteracion);
+    }
+
+    crearElemento("line", { x1: izquierda, y1: superior, x2: izquierda, y2: alto - inferior, stroke: "#435b63" });
+    crearElemento("line", { x1: izquierda, y1: alto - inferior, x2: ancho - derecha, y2: alto - inferior, stroke: "#435b63" });
+    crearElemento("text", { x: izquierda + anchoUtil / 2, y: alto - 8, "text-anchor": "middle", "font-size": 13 }, "Iteraciones");
+    crearElemento("text", { transform: `translate(15 ${superior + altoUtil / 2}) rotate(-90)`, "text-anchor": "middle", "font-size": 13 }, etiquetaY);
+
+    // Dibujamos una linea por cada serie de datos
+    for (const serie of series) {
+        crearElemento("polyline", {
+            points: historial.map(p => `${x(p.iteracion)},${y(p[serie.campo])}`).join(" "),
+            fill: "none", stroke: serie.color, "stroke-width": 2.5,
+            "stroke-linejoin": "round"
+        });
+    }
+
+    contenedor.appendChild(svg);
+
+    const leyenda = document.createElement("div");
+    leyenda.className = "leyenda-pareto";
+    for (const serie of series) {
+        const elemento = document.createElement("span");
+        elemento.textContent = "● " + serie.nombre;
+        elemento.style.color = serie.color;
+        elemento.style.marginRight = "16px";
+        leyenda.appendChild(elemento);
+    }
+    contenedor.appendChild(leyenda);
 }

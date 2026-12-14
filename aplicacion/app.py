@@ -6,12 +6,12 @@ from flask import (
     request,
     jsonify
 )
-from exact_bb.branch_and_bound import branch_and_bound
 from comun.metricas import medir_algoritmo
 from pathlib import Path
 from io import BytesIO
 from exact_bb.branch_and_bound import branch_and_bound
 from geo_heuristic.heuristica_geometrica import heuristica_geometrica
+from metaheuristic.simulated_annealing import simulated_annealing
 
 # Importamos nuestros modulos comunes
 from comun.lector_instancias import cargar_instancia
@@ -462,7 +462,11 @@ def ejecutar():
         }), 400
 
     # Comprobamos que el algoritmo esta disponible
-    if algoritmo not in ("exact_bb", "geo_heuristic"):
+    if algoritmo not in (
+        "exact_bb",
+        "geo_heuristic",
+        "metaheuristic"
+    ):
 
         return jsonify({
             "error": "El algoritmo no esta disponible"
@@ -512,6 +516,30 @@ def ejecutar():
             G,
             intentos=500,
             semilla=42
+        )
+
+
+    # =================================================
+    # EJECUTAR SIMULATED ANNEALING
+    # =================================================
+
+    elif algoritmo == "metaheuristic":
+
+        # Utilizamos los parametros que hemos probado
+        # previamente con el escenario de 10 destinos
+        resultado = medir_algoritmo(
+            simulated_annealing,
+            G,
+            temperatura_inicial=1.0,
+            temperatura_minima=0.001,
+            factor_enfriamiento=0.95,
+            iteraciones_por_temperatura=10,
+            intentos_vecino=50,
+            intentos_iniciales=500,
+            semilla=42,
+            peso_distancia=0.4,
+            peso_riesgo=0.4,
+            peso_recargas=0.2
         )
 
 
