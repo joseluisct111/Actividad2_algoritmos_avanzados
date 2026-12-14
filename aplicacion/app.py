@@ -6,7 +6,8 @@ from flask import (
     request,
     jsonify
 )
-
+from exact_bb.branch_and_bound import branch_and_bound
+from comun.metricas import medir_algoritmo
 from pathlib import Path
 from io import BytesIO
 
@@ -437,7 +438,158 @@ def mostrar_datos_ruta(nombre):
 
     # Devolvemos los resultados a JavaScript
     return jsonify(resultado)
+# =====================================================
+# EJECUTAR LOS ALGORITMOS
+# =====================================================
 
+@app.route("/ejecutar", methods=["POST"])
+def ejecutar_algoritmo():
+
+    # Recibimos los datos seleccionados por el usuario
+    datos = request.get_json(silent=True) or {}
+
+    nombre = datos.get("instancia")
+    algoritmo = datos.get("algoritmo")
+
+    # Comprobamos que el escenario existe
+    if nombre not in obtener_instancias():
+
+        return jsonify({
+            "error": "El escenario seleccionado no existe"
+        }), 404
+
+    # De momento solo tenemos implementado Branch and Bound
+    if algoritmo != "exact_bb":
+
+        return jsonify({
+            "error": "El algoritmo todavia no esta disponible"
+        }), 400
+
+    # Cargamos los datos del escenario
+    instancia = cargar_instancia(
+        ruta_instancias / nombre
+    )
+
+    # Comprobamos que el escenario tiene definida
+    # la capacidad y el consumo de la bateria
+    if (
+        "capacidad_bateria" not in instancia or
+        "consumo_por_distancia" not in instancia
+    ):
+
+        return jsonify({
+            "error": "El escenario no tiene configurada la bateria"
+        }), 400
+
+    # Construimos el grafo dirigido
+    G = construir_grafo(instancia)
+
+    # Ejecutamos Branch and Bound y medimos
+    # el tiempo y la memoria utilizados
+    resultado = medir_algoritmo(
+        branch_and_bound,
+        G,
+        tiempo_maximo=10
+    )
+
+    # Añadimos los datos generales del escenario
+    resultado["nombre_escenario"] = instancia["nombre"]
+
+    resultado["capacidad_bateria"] = (
+        instancia["capacidad_bateria"]
+    )
+
+    resultado["instancia"] = nombre
+
+    # Devolvemos los resultados a la aplicacion
+    return jsonify(resultado)
+
+# =====================================================
+# VISUALIZAR UNA RUTA OBTENIDA POR LOS ALGORITMOS
+# =====================================================
+
+@app.route("/ruta_algoritmo", methods=["POST"])
+def mostrar_ruta_algoritmo():
+
+    # Recibimos el escenario y la ruta seleccionada
+    datos = request.get_json(silent=True) or {}
+
+    nombre = datos.get("instancia")
+    ruta = datos.get("ruta")
+
+    # Comprobamos que existe el escenario
+    if nombre not in obtener_instancias():
+
+        return jsonify({
+            "error": "El escenario no existe"
+        }), 404
+
+    # Comprobamos que hemos recibido una ruta
+    if (
+        not isinstance(ruta, list) or
+        len(ruta) < 2 or
+        not all(isinstance(nodo, str) for nodo in ruta)
+    ):
+
+        return jsonify({
+            "error": "La ruta seleccionada no es valida"
+        }), 400
+
+    # Cargamos los datos del escenario
+    instancia = cargar_instancia(
+        ruta_instancias / nombre
+    )
+
+    # Comprobamos que tenemos los datos de la bateria
+    if (
+        "capacidad_bateria" not in instancia or
+        "consumo_por_distancia" not in instancia
+    ):
+
+        return jsonify({
+            "error": "El escenario no tiene configurada la bateria"
+        }), 400
+
+    # Construimos el grafo del escenario
+    G = construir_grafo(instancia)
+
+    # Reutilizamos nuestra funcion para comprobar la ruta
+    resultado = evaluar_ruta(G, ruta)
+
+    # Solo representamos rutas factibles
+    if not resultado["factible"]:
+
+        return jsonify({
+            "error": resultado["motivo"]
+        }), 422
+
+    # Dibujamos la ruta utilizando la funcion que
+    # ya creamos para representar la ruta de prueba
+    figura = plot_ruta(
+        instancia["nodos"],
+        instancia["poligonos_no_fly"],
+        resultado,
+        instancia["base"],
+        instancia.get("estaciones_recarga", []),
+        titulo="Ruta obtenida por el algoritmo"
+    )
+
+    # Guardamos la imagen en memoria
+    imagen = BytesIO()
+
+    figura.savefig(
+        imagen,
+        format="png",
+        dpi=120
+    )
+
+    imagen.seek(0)
+
+    # Devolvemos la imagen a la aplicacion
+    return send_file(
+        imagen,
+        mimetype="image/png"
+    )
 
 # =====================================================
 # ARRANQUE DE LA APLICACION

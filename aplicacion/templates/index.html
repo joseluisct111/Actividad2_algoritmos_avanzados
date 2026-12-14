@@ -211,6 +211,69 @@
         </section>
 
 
+        <!-- FRENTE DE PARETO -->
+
+        <!-- Mostramos este apartado cuando el algoritmo
+             termina de calcular las soluciones -->
+
+        <section id="pareto" hidden>
+
+            <h2 class="cabecera-resultados">
+
+                Frente de Pareto
+
+            </h2>
+
+            <div class="panel resultado-metrica">
+
+                <p id="resumen-pareto" class="nota"></p>
+
+                <div class="contenedor-pareto">
+
+
+                    <!-- GRAFICA DEL FRENTE DE PARETO -->
+
+                    <!-- Representamos la distancia y el riesgo
+                         de las soluciones no dominadas -->
+
+                    <div id="grafica-pareto"></div>
+
+
+                    <!-- TABLA DE SOLUCIONES NO DOMINADAS -->
+
+                    <div class="tabla-medicion">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Solución</th>
+                                    <th>Distancia</th>
+                                    <th>Riesgo</th>
+                                    <th>Recargas</th>
+                                    <th>Batería restante</th>
+                                    <th>Acción</th>
+                                </tr>
+
+                            </thead>
+
+                            <!-- Añadimos desde JavaScript las
+                                 soluciones y sus botones -->
+
+                            <tbody id="tabla-pareto"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
         <!-- REPRESENTACION DEL ESCENARIO -->
 
         <section id="escenario">
@@ -268,6 +331,22 @@
                                disabled>
 
                         Ruta de prueba
+
+                    </label>
+
+
+                    <!-- Mostramos la ruta seleccionada
+                         del frente de Pareto -->
+
+                    <label>
+
+                        <input type="radio"
+                               name="representacion"
+                               value="ruta_algoritmo"
+                               id="opcion-ruta-algoritmo"
+                               disabled>
+
+                        Ruta del algoritmo
 
                     </label>
 
@@ -381,7 +460,11 @@
                         </div>
 
 
-                        <!-- DATOS DE LA RUTA DE PRUEBA -->
+                        <!-- DATOS DE LAS RUTAS -->
+
+                        <!-- Utilizamos este mismo apartado
+                             para la ruta de prueba y las
+                             obtenidas por los algoritmos -->
 
                         <div id="datos-ruta" hidden>
 

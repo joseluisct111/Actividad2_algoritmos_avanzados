@@ -571,3 +571,38 @@ figure > div {
     }
 
 }
+/* Representacion del frente de Pareto */
+
+.contenedor-pareto {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+#grafica-pareto {
+    width: 100%;
+    min-width: 0;
+}
+
+#grafica-pareto svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Adaptamos Pareto a pantallas pequeñas */
+
+@media (max-width: 900px) {
+
+    .contenedor-pareto {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* Botones de las soluciones de Pareto */
+
+.boton-solucion {
+    padding: 5px 12px;
+    font-size: .82rem;
+}
