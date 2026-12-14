@@ -1,5 +1,10 @@
 import json
 import csv
+import os
+import platform
+import subprocess
+import hashlib
+from importlib.metadata import version, PackageNotFoundError
 
 from pathlib import Path
 from datetime import datetime
@@ -52,6 +57,56 @@ TIEMPO_MAXIMO_BB = 10
 INTENTOS_HG = 500
 
 INTENTOS_INICIALES_SA = 500
+
+
+# =====================================================
+# REGISTRAR EL ENTORNO DE LAS PRUEBAS
+# =====================================================
+
+def obtener_entorno():
+
+    # Registramos el equipo donde se ejecuta Flask, no el navegador.
+    entorno = {
+        "sistema_operativo": platform.system(),
+        "version_sistema": platform.version(),
+        "arquitectura": platform.machine(),
+        "version_python": platform.python_version(),
+        "implementacion_python": platform.python_implementation(),
+        "procesador": platform.processor() or None,
+        "procesadores_logicos": os.cpu_count(),
+        "ram_instalada_gib": None,
+        "versiones_librerias": {}
+    }
+
+    # En Windows consultamos el hardware mediante PowerShell.
+    if platform.system() == "Windows":
+        consulta = (
+            "$cpu = Get-CimInstance Win32_Processor; "
+            "$ram = Get-CimInstance Win32_PhysicalMemory; "
+            "@{procesador=($cpu.Name -join '; '); "
+            "ram_bytes=($ram | Measure-Object Capacity -Sum).Sum} "
+            "| ConvertTo-Json -Compress"
+        )
+        try:
+            salida = subprocess.run(
+                ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", consulta],
+                capture_output=True, text=True, errors="replace", timeout=10, check=True
+            )
+            datos = json.loads(salida.stdout)
+            entorno["procesador"] = datos.get("procesador") or entorno["procesador"]
+            if datos.get("ram_bytes"):
+                entorno["ram_instalada_gib"] = round(datos["ram_bytes"] / 1024**3, 2)
+        except (OSError, ValueError, subprocess.SubprocessError):
+            # Si no podemos consultar el hardware, dejamos el dato sin informar.
+            pass
+
+    for nombre in ["Flask", "networkx", "numpy", "pandas", "matplotlib"]:
+        try:
+            entorno["versiones_librerias"][nombre] = version(nombre)
+        except PackageNotFoundError:
+            entorno["versiones_librerias"][nombre] = None
+
+    return entorno
 
 
 # =====================================================
@@ -160,6 +215,17 @@ def obtener_resultados(
 
         "memoria_pico_kib":
             resultado["memoria_pico_kib"],
+
+        # Conservamos las metricas de las dos ejecuciones por separado.
+        "metodologia_medicion": resultado.get("metodologia_medicion"),
+        "tiempo_con_tracemalloc_ms": resultado.get("tiempo_con_tracemalloc_ms"),
+        "factor_sobrecarga_tracemalloc": resultado.get("factor_sobrecarga_tracemalloc"),
+        "nodos_explorados": resultado.get("nodos_explorados"),
+        "nodos_explorados_medicion_memoria": resultado.get("nodos_explorados_medicion_memoria"),
+        "busqueda_completa_medicion_memoria": resultado.get("busqueda_completa_medicion_memoria"),
+        "tiempo_agotado_medicion_memoria": resultado.get("tiempo_agotado_medicion_memoria"),
+        "factible_medicion_memoria": resultado.get("factible_medicion_memoria"),
+        "total_pareto_medicion_memoria": resultado.get("total_pareto_medicion_memoria"),
 
         "distancia_minima": distancia_minima,
 
@@ -375,6 +441,19 @@ def calcular_resumen(resultados):
 
                 "memoria_maxima_kib": memoria_maxima,
 
+                "tiempo_medio_con_tracemalloc_ms": calcular_media(
+                    replicas, "tiempo_con_tracemalloc_ms"
+                ),
+                "factor_sobrecarga_medio": calcular_media(
+                    replicas, "factor_sobrecarga_tracemalloc"
+                ),
+                "nodos_explorados_medios": calcular_media(
+                    replicas, "nodos_explorados"
+                ),
+                "nodos_explorados_medios_medicion_memoria": calcular_media(
+                    replicas, "nodos_explorados_medicion_memoria"
+                ),
+
                 "distancia_minima_media": calcular_media(
                     replicas_factibles,
                     "distancia_minima"
@@ -568,7 +647,20 @@ class Experimento:
             "intentos_vecino_sa": 50,
             "pesos_sa": [0.4, 0.4, 0.2],
             "maximo_recargas_sa": "Recargas iniciales + 2",
-            "medicion": "Tiempo con tracemalloc activo",
+            "medicion": "Tiempo y memoria en ejecuciones separadas",
+            "ejecuciones_internas_por_replica": 2,
+            "tiempo": "perf_counter sin tracemalloc; incluye inicializacion del algoritmo",
+            "memoria": "Pico de asignaciones Python con tracemalloc en segunda ejecucion",
+            "pareto": "Se conserva el frente de la primera ejecucion sin instrumentacion",
+            "limite_bb": "10 segundos en cada ejecucion; pueden variar los nodos explorados",
+            "construccion_grafo": "Excluida de ambas mediciones",
+            "semillas": [SEMILLA_INICIAL + i for i in range(numero_replicas)],
+            "entorno": obtener_entorno(),
+            "sha256_instancias": {
+                f"escenario_{n}.json": hashlib.sha256(
+                    (RUTA_INSTANCIAS / f"escenario_{n}.json").read_bytes()
+                ).hexdigest() for n in escenarios
+            },
             "hipervolumen": "2D distancia y riesgo; referencia comun +10 %",
             "diversidad": "2D distancia media euclidea normalizada; limites comunes",
             "calidad": "Provisional hasta completar todas las replicas del escenario"
