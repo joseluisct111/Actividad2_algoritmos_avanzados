@@ -991,6 +991,7 @@ async function ejecutarAlgoritmos() {
         mostrarResultados(resultado);
         mostrarPareto(resultado);
         dibujarGraficaPareto(resultado.pareto);
+        mostrarEstadisticasBB(resultado);
 
         if (!resultado.factible) {
             estado.textContent = resultado.busqueda_completa
@@ -1390,3 +1391,90 @@ numeroReplicas.disabled = true;
 
 botonEjecutar.disabled = false;
 comprobarRutaPrueba();
+// =====================================================
+// MOSTRAR LAS ESTADISTICAS DE BRANCH AND BOUND
+// =====================================================
+
+function mostrarEstadisticasBB(resultado) {
+
+    const contenedor = document.getElementById(
+        "estadisticas-bb"
+    );
+
+    const tabla = document.getElementById(
+        "tabla-estadisticas-bb"
+    );
+
+    const estadoBusqueda = document.getElementById(
+        "estado-busqueda-bb"
+    );
+
+    // Limpiamos los resultados de la ejecucion anterior
+    tabla.replaceChildren();
+
+    // Obtenemos los datos de la busqueda
+    const estadisticas = [
+
+        ["Nodos explorados",
+            resultado.nodos_explorados],
+
+        ["Podas por cota inferior",
+            resultado.podas_cota],
+
+        ["Descartes por restricciones",
+            resultado.podas_restricciones],
+
+        ["Soluciones factibles encontradas",
+            resultado.soluciones_encontradas],
+
+        ["Soluciones no dominadas",
+            resultado.total_pareto]
+
+    ];
+
+    // Mostramos los datos en la tabla
+    for (const [indicador, valor] of estadisticas) {
+
+        const fila = tabla.insertRow();
+
+        fila.insertCell().textContent = indicador;
+
+        fila.insertCell().textContent =
+            valor.toLocaleString("es-ES");
+
+    }
+
+    // Comprobamos si ha terminado la busqueda
+    if (resultado.busqueda_completa) {
+
+        estadoBusqueda.textContent =
+            "Búsqueda completa";
+
+        estadoBusqueda.style.color = "green";
+
+    } else {
+
+        estadoBusqueda.textContent =
+            "Tiempo agotado. Resultados parciales";
+
+        estadoBusqueda.style.color = "#d97706";
+
+    }
+
+    // Mostramos el apartado de estadisticas
+    contenedor.hidden = false;
+
+}
+
+// Ocultamos las estadisticas al cambiar de escenario
+selectorInstancia.addEventListener("change", function () {
+
+    document.getElementById(
+        "estadisticas-bb"
+    ).hidden = true;
+
+    document.getElementById(
+        "tabla-estadisticas-bb"
+    ).replaceChildren();
+
+});

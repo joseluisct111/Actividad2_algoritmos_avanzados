@@ -606,3 +606,21 @@ figure > div {
     padding: 5px 12px;
     font-size: .82rem;
 }
+
+/* Estadisticas del algoritmo Branch and Bound */
+
+#estadisticas-bb {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #dce7ef;
+}
+
+#estadisticas-bb h3 {
+    color: #235e96;
+    margin-bottom: 12px;
+}
+
+#estado-busqueda-bb {
+    font-weight: 600;
+    margin-bottom: 0;
+}
