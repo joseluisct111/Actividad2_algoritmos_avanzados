@@ -869,3 +869,333 @@ figure > div {
         grid-template-columns: 1fr;
     }
 }
+
+/* =====================================================
+   PANEL DE EXPERIMENTACION
+   ===================================================== */
+
+#experimentacion {
+    margin-top: 16px;
+    margin-bottom: 20px;
+    padding: 18px;
+    min-width: 0;
+}
+
+#experimentacion h2 {
+    color: #235e96;
+    margin-bottom: 6px;
+}
+
+#experimentacion > p {
+    margin: 0 0 16px;
+    font-size: .9rem;
+    color: #435b63;
+}
+
+/* Distribuimos la configuracion en tres bloques */
+.contenedor-configuracion-experimentos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: stretch;
+}
+
+#experimentacion .bloque-configuracion {
+    border: 1px solid #dce7ef;
+    border-radius: 8px;
+    padding: 12px;
+    background: #f8fafc;
+}
+
+#experimentacion legend {
+    color: #235e96;
+    padding: 0 5px;
+}
+
+#experimentacion fieldset label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+#experimentacion label:has(input:disabled) {
+    cursor: default;
+}
+
+#experimentacion input[value="geo_heuristic"] { accent-color: #219653; }
+#experimentacion input[value="metaheuristic"] { accent-color: #9333ea; }
+
+#replicas-experimento {
+    display: block;
+    width: 100%;
+    max-width: 130px;
+    margin-top: 8px;
+}
+
+#total-ejecuciones-experimento {
+    color: #235e96;
+    font-size: 1.35rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Botones de control y mensajes de estado */
+#experimentacion .acciones {
+    margin-top: 14px;
+    flex-wrap: wrap;
+    padding: 10px 0;
+    background: transparent;
+    border: 0;
+}
+
+#pausar-experimento:not(:disabled) {
+    background: #a16207;
+    color: white;
+}
+
+#continuar-experimento:not(:disabled) {
+    background: #19763f;
+    color: white;
+}
+
+#estado-experimento {
+    margin: 6px 0 0;
+    font-size: .9rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Mostramos el progreso de las replicas completadas */
+#progreso-experimento {
+    margin-top: 16px;
+    padding: 14px;
+    border: 1px solid #dce7ef;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+#progreso-experimento h3,
+#resultados-experimento h3 {
+    color: #235e96;
+    font-size: 1rem;
+    margin: 0 0 12px;
+}
+
+#texto-progreso-experimento {
+    display: block;
+    font-variant-numeric: tabular-nums;
+}
+
+#barra-progreso-experimento {
+    display: block;
+    width: 100%;
+    height: 22px;
+    margin: 8px 0;
+    appearance: none;
+    border: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #e2e8f0;
+    accent-color: #2E74B5;
+}
+
+#barra-progreso-experimento::-webkit-progress-bar { background: #e2e8f0; }
+#barra-progreso-experimento::-webkit-progress-value { background: #2E74B5; }
+#barra-progreso-experimento::-moz-progress-bar { background: #2E74B5; }
+
+#tarea-experimento, #carpeta-experimento {
+    font-size: .85rem;
+    margin: 6px 0 0;
+    overflow-wrap: anywhere;
+}
+
+/* Las tablas de experimentacion tienen muchas columnas */
+#resultados-experimento {
+    margin-top: 20px;
+    min-width: 0;
+}
+
+#resultados-experimento .tabla-medicion {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid #dce7ef;
+    border-radius: 8px;
+}
+
+#resultados-experimento table {
+    min-width: 1050px;
+    font-variant-numeric: tabular-nums;
+}
+
+#resultados-experimento th,
+#resultados-experimento td {
+    padding: 8px;
+    font-size: .8rem;
+}
+
+#resultados-experimento td:nth-child(2) {
+    white-space: nowrap;
+    text-align: left;
+}
+
+#resultados-experimento tbody tr:nth-child(even) { background: #f8fafc; }
+#resultados-experimento .tabla-medicion + h3 { margin-top: 20px; }
+
+@media (max-width: 900px) {
+    .contenedor-configuracion-experimentos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    #experimentacion { padding: 12px; }
+    .contenedor-configuracion-experimentos { grid-template-columns: 1fr; }
+    #experimentacion .acciones button { flex: 1 1 auto; }
+}
+
+/* =====================================================
+   GRAFICAS Y METRICAS DE LOS EXPERIMENTOS
+   ===================================================== */
+
+/* Separamos las graficas de las tablas de resultados */
+#graficas-experimento {
+    margin: 24px 0;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #dce7ef;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+/* Mostramos el estado y la configuracion del experimento */
+#estado-calidad-experimento {
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    background: #edf5fb;
+    border-left: 3px solid #2E74B5;
+    border-radius: 4px;
+    color: #29465f;
+    font-size: .85rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Cada grafica tiene su propio panel */
+#graficas-experimento .grafica-experimental {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #dce7ef;
+    border-radius: 8px;
+    background: #fff;
+}
+
+#graficas-experimento .grafica-experimental h4 {
+    margin: 0 0 12px;
+    color: #235e96;
+    font-size: .95rem;
+    line-height: 1.4;
+}
+
+/* El tiempo ocupa una fila; las otras dos graficas se
+   muestran juntas cuando hay espacio suficiente */
+#graficas-experimento .contenedor-pareto {
+    margin-top: 16px;
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+}
+
+#grafica-tiempo-experimento,
+#grafica-hipervolumen-experimento,
+#grafica-diversidad-experimento {
+    width: 100%;
+    min-width: 0;
+    color: #435b63;
+    font-size: .85rem;
+    overflow-x: auto;
+}
+
+/* Conservamos las proporciones originales del SVG */
+#graficas-experimento svg {
+    display: block;
+    width: 100%;
+    min-width: 420px;
+    height: auto;
+    margin: 0 auto;
+    font-family: inherit;
+}
+
+#grafica-tiempo-experimento svg {
+    max-width: 1050px;
+}
+
+/* Leyenda comun para los tres algoritmos */
+#leyenda-graficas-experimento {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 14px;
+    font-size: .85rem;
+}
+
+#leyenda-graficas-experimento span {
+    margin: 0 !important;
+    white-space: normal;
+}
+
+/* Nota sobre la comparacion de las metricas */
+#graficas-experimento > p:not(#estado-calidad-experimento) {
+    margin: 14px 0 0;
+    font-size: .82rem;
+    color: #435b63;
+    line-height: 1.5;
+}
+
+/* Las dos nuevas columnas no deben ensanchar toda la pagina */
+#resultados-experimento .tabla-medicion {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+#resultados-experimento table {
+    min-width: 1320px;
+}
+
+#resultados-experimento th:nth-last-child(-n+2),
+#resultados-experimento td:nth-last-child(-n+2) {
+    background: #edf5fb;
+    white-space: nowrap;
+}
+
+#resultados-experimento td:nth-last-child(-n+2) {
+    font-weight: 600;
+    color: #235e96;
+}
+
+#resultados-experimento th:nth-child(2) {
+    text-align: left;
+}
+
+/* Adaptamos la distribucion a pantallas mas pequenas */
+@media (max-width: 1100px) {
+    #graficas-experimento .contenedor-pareto {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    #graficas-experimento {
+        padding: 10px;
+    }
+    #graficas-experimento .grafica-experimental {
+        padding: 8px;
+    }
+    #leyenda-graficas-experimento {
+        justify-content: flex-start;
+    }
+}

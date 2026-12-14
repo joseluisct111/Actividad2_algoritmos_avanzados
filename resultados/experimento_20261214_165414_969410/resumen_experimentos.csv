@@ -1,0 +1,4 @@
+﻿destinos;algoritmo;replicas;replicas_factibles;porcentaje_factibles;tiempo_medio_ms;tiempo_desviacion_ms;memoria_media_kib;memoria_maxima_kib;distancia_minima_media;riesgo_minimo_medio;recargas_minimas_media;pareto_medio;busquedas_completas;tiempos_agotados
+10;exact_bb;1;1;100.0;999.7691000025952;;1450.361328125;1450.361328125;45.98897673153077;4.707664988459826;1;2;1;0
+10;geo_heuristic;1;1;100.0;4616.556499997387;;57.7177734375;57.7177734375;45.98897673153077;4.755478107871031;1;1;;
+10;metaheuristic;1;1;100.0;8339.680500008399;;119.7578125;119.7578125;45.98897673153077;4.707664988459826;1;2;;

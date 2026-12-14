@@ -6,12 +6,10 @@ from flask import (
     request,
     jsonify
 )
-from comun.metricas import medir_algoritmo
 from pathlib import Path
 from io import BytesIO
-from exact_bb.branch_and_bound import branch_and_bound
-from geo_heuristic.heuristica_geometrica import heuristica_geometrica
-from metaheuristic.simulated_annealing import simulated_annealing
+from threading import RLock
+from experimentos import (Experimento, ejecutar_algoritmo, bloqueo_medicion)
 
 # Importamos nuestros modulos comunes
 from comun.lector_instancias import cargar_instancia
@@ -33,6 +31,10 @@ from comun.conocer_rutas import evaluar_ruta
 
 # Creamos la aplicacion Flask
 app = Flask(__name__)
+
+# Guardamos los experimentos activos en memoria
+experimentos = {}
+bloqueo_experimentos = RLock()
 
 
 # Definimos las rutas del proyecto
@@ -492,56 +494,10 @@ def ejecutar():
     G = construir_grafo(instancia)
 
 
-    # =================================================
-    # EJECUTAR BRANCH AND BOUND
-    # =================================================
-
-    if algoritmo == "exact_bb":
-
-        resultado = medir_algoritmo(
-            branch_and_bound,
-            G,
-            tiempo_maximo=10
-        )
-
-
-    # =================================================
-    # EJECUTAR LA HEURISTICA GEOMETRICA
-    # =================================================
-
-    elif algoritmo == "geo_heuristic":
-
-        resultado = medir_algoritmo(
-            heuristica_geometrica,
-            G,
-            intentos=500,
-            semilla=42
-        )
-
-
-    # =================================================
-    # EJECUTAR SIMULATED ANNEALING
-    # =================================================
-
-    elif algoritmo == "metaheuristic":
-
-        # Utilizamos los parametros que hemos probado
-        # previamente con el escenario de 10 destinos
-        resultado = medir_algoritmo(
-            simulated_annealing,
-            G,
-            temperatura_inicial=1.0,
-            temperatura_minima=0.001,
-            factor_enfriamiento=0.95,
-            iteraciones_por_temperatura=10,
-            intentos_vecino=50,
-            intentos_iniciales=500,
-            semilla=42,
-            peso_distancia=0.4,
-            peso_riesgo=0.4,
-            peso_recargas=0.2
-        )
-
+    # Compartimos los parametros y el bloqueo con los experimentos.
+    # Asi no se ejecutan dos mediciones de tracemalloc a la vez.
+    with bloqueo_medicion:
+        resultado = ejecutar_algoritmo(G, algoritmo, semilla=42)
 
     # =================================================
     # DEVOLVER LOS RESULTADOS
@@ -649,6 +605,95 @@ def mostrar_ruta_algoritmo():
     )
 
 # =====================================================
+# INICIAR UN EXPERIMENTO
+# =====================================================
+
+@app.route("/experimentos/iniciar", methods=["POST"])
+def iniciar_experimento():
+
+    datos = request.get_json(silent=True)
+    if not isinstance(datos, dict):
+        return jsonify({"error": "Se esperan datos JSON"}), 400
+
+    escenarios = datos.get("escenarios")
+    algoritmos = datos.get("algoritmos")
+    replicas = datos.get("replicas", 5)
+
+    if not isinstance(escenarios, list) or not isinstance(algoritmos, list):
+        return jsonify({"error": "Selecciona escenarios y algoritmos"}), 400
+
+    try:
+        experimento = Experimento(escenarios, algoritmos, replicas)
+    except (ValueError, TypeError, KeyError, FileNotFoundError) as error:
+        return jsonify({"error": str(error)}), 400
+
+    with bloqueo_experimentos:
+        experimentos[experimento.identificador] = experimento
+
+    return jsonify(experimento.obtener_estado()), 201
+
+
+# Buscamos el experimento por su identificador, no por una ruta del disco.
+def buscar_experimento(identificador):
+    if not isinstance(identificador, str):
+        return None
+    with bloqueo_experimentos:
+        return experimentos.get(identificador)
+
+
+# =====================================================
+# EJECUTAR UNA SOLA REPLICA
+# =====================================================
+
+@app.route("/experimentos/siguiente", methods=["POST"])
+def siguiente_experimento():
+
+    datos = request.get_json(silent=True)
+    if not isinstance(datos, dict):
+        return jsonify({"error": "Se esperan datos JSON"}), 400
+
+    experimento = buscar_experimento(datos.get("identificador"))
+    if experimento is None:
+        return jsonify({"error": "Experimento no encontrado"}), 404
+
+    # Evitamos duplicar una replica por doble pulsacion o reintento.
+    esperadas = datos.get("realizadas")
+    if type(esperadas) is not int:
+        return jsonify({"error": "Indica el numero de replicas realizadas"}), 400
+
+    with experimento.bloqueo:
+        estado = experimento.obtener_estado()
+        if esperadas != estado["realizadas"]:
+            return jsonify({"error": "El progreso ha cambiado", "estado": estado}), 409
+        try:
+            return jsonify(experimento.ejecutar_siguiente())
+        except Exception:
+            app.logger.exception("Error al ejecutar una replica")
+            return jsonify({"error": "Error al ejecutar la replica",
+                            "estado": experimento.obtener_estado()}), 500
+
+
+# =====================================================
+# CONSULTAR EL PROGRESO Y LOS RESULTADOS
+# =====================================================
+
+@app.route("/experimentos/estado")
+def estado_experimento():
+    experimento = buscar_experimento(request.args.get("identificador"))
+    if experimento is None:
+        return jsonify({"error": "Experimento no encontrado"}), 404
+    return jsonify(experimento.obtener_estado())
+
+
+@app.route("/experimentos/resultados")
+def resultados_experimento():
+    experimento = buscar_experimento(request.args.get("identificador"))
+    if experimento is None:
+        return jsonify({"error": "Experimento no encontrado"}), 404
+    return jsonify(experimento.obtener_resultados())
+
+
+# =====================================================
 # ARRANQUE DE LA APLICACION
 # =====================================================
 
@@ -657,5 +702,5 @@ if __name__ == "__main__":
     app.run(
         host="127.0.0.1",
         port=5000,
-        debug=True
+        debug=False
     )

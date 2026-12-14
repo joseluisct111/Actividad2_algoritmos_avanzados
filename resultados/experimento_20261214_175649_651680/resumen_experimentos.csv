@@ -1,0 +1,2 @@
+﻿destinos;algoritmo;replicas;replicas_factibles;porcentaje_factibles;tiempo_medio_ms;tiempo_desviacion_ms;memoria_media_kib;memoria_maxima_kib;distancia_minima_media;riesgo_minimo_medio;recargas_minimas_media;hipervolumen_medio;diversidad_media;pareto_medio;busquedas_completas;tiempos_agotados
+15;exact_bb;1;1;100.0;10000.146300008055;;1478.2734375;1478.2734375;47.90408890415397;7.9732305567480415;3;26.907534185479776;0.8453668381009426;4;0;1

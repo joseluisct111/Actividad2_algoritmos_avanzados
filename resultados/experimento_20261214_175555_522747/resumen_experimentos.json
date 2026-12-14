@@ -1,0 +1,21 @@
+[
+    {
+        "destinos": 15,
+        "algoritmo": "exact_bb",
+        "replicas": 1,
+        "replicas_factibles": 1,
+        "porcentaje_factibles": 100.0,
+        "tiempo_medio_ms": 10000.166100013303,
+        "tiempo_desviacion_ms": null,
+        "memoria_media_kib": 1574.46875,
+        "memoria_maxima_kib": 1574.46875,
+        "distancia_minima_media": 47.90408890415397,
+        "riesgo_minimo_medio": 7.9732305567480415,
+        "recargas_minimas_media": 3,
+        "hipervolumen_medio": 26.907534185479776,
+        "diversidad_media": 0.8453668381009426,
+        "pareto_medio": 4,
+        "busquedas_completas": 0,
+        "tiempos_agotados": 1
+    }
+]

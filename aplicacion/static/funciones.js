@@ -949,7 +949,7 @@ function limpiarResultados() {
 
 async function ejecutarAlgoritmos() {
 
-    if (ejecutando) return;
+    if (ejecutando || experimentoEnMarcha) return;
 
     const instancia = selectorInstancia.value;
     const seleccion = Array.from(document.querySelectorAll(
@@ -963,6 +963,7 @@ async function ejecutarAlgoritmos() {
 
     // Ejecutamos uno detras de otro para no mezclar las mediciones
     ejecutando = true;
+    actualizarControlesExperimento();
     const controles = [botonEjecutar, botonVisualizar, selectorInstancia,
         ...document.querySelectorAll('input[name="algoritmo"]'), ...opciones];
     const estados = controles.map(control => control.disabled);
@@ -1016,6 +1017,7 @@ async function ejecutarAlgoritmos() {
         ejecutando = false;
         controles.forEach((control, indice) => control.disabled = estados[indice]);
         opcionRutaAlgoritmo.disabled = true;
+        actualizarControlesExperimento();
     }
 }
 
@@ -1672,3 +1674,333 @@ function dibujarEvolucionSA(id, historial, series, etiquetaY) {
     }
     contenedor.appendChild(leyenda);
 }
+
+
+// =====================================================
+// EXPERIMENTACION DESDE LA INTERFAZ
+// =====================================================
+
+const formularioExperimento = document.getElementById("configuracion-experimentos");
+const iniciarExperimento = document.getElementById("iniciar-experimento");
+const pausarExperimento = document.getElementById("pausar-experimento");
+const continuarExperimento = document.getElementById("continuar-experimento");
+const replicasExperimento = document.getElementById("replicas-experimento");
+const estadoExperimento = document.getElementById("estado-experimento");
+const tablaResumenExperimento = document.getElementById("tabla-resumen-experimento");
+const tablaReplicasExperimento = document.getElementById("tabla-replicas-experimento");
+const entradasExperimento = [...formularioExperimento.querySelectorAll("input")];
+const entradasNoDisponibles = new Set(entradasExperimento.filter(e => e.disabled));
+
+let experimentoActual = null;
+let experimentoEnMarcha = false;
+let pausaSolicitada = false;
+
+// Leemos la configuracion elegida en el formulario.
+function configuracionExperimento() {
+    return {
+        escenarios: [...formularioExperimento.querySelectorAll('input[name="escenario_experimento"]:checked:not(:disabled)')].map(e => Number(e.value)),
+        algoritmos: [...formularioExperimento.querySelectorAll('input[name="algoritmo_experimento"]:checked:not(:disabled)')].map(e => e.value),
+        replicas: Number(replicasExperimento.value)
+    };
+}
+
+function configuracionValida(datos) {
+    return datos.escenarios.length > 0 && datos.algoritmos.length > 0 &&
+        Number.isInteger(datos.replicas) && datos.replicas >= 1 && datos.replicas <= 10;
+}
+
+function actualizarControlesExperimento() {
+    const pendiente = experimentoActual && !experimentoActual.finalizado;
+    const bloqueado = experimentoEnMarcha || Boolean(pendiente);
+    entradasExperimento.forEach(e => e.disabled = bloqueado || entradasNoDisponibles.has(e));
+    const datos = configuracionExperimento();
+    document.getElementById("total-ejecuciones-experimento").textContent =
+        bloqueado && experimentoActual ? experimentoActual.total :
+        (configuracionValida(datos) ? datos.escenarios.length * datos.algoritmos.length * datos.replicas : 0);
+    iniciarExperimento.disabled = bloqueado || ejecutando || !configuracionValida(datos);
+    pausarExperimento.disabled = !experimentoEnMarcha || !pendiente || pausaSolicitada;
+    continuarExperimento.disabled = experimentoEnMarcha || ejecutando || !pendiente;
+    // No mezclamos una prueba individual con una replica experimental.
+    if (!ejecutando) botonEjecutar.disabled = experimentoEnMarcha;
+}
+
+// Flask devuelve el estado y los resultados en JSON.
+async function peticionExperimento(ruta, datos) {
+    const opcionesPeticion = datos === undefined ? {} : {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(datos)
+    };
+    const respuesta = await fetch(ruta, opcionesPeticion);
+    const contenido = await respuesta.json().catch(() => ({}));
+    if (!respuesta.ok) {
+        const error = new Error(contenido.error || "Error HTTP " + respuesta.status);
+        error.estado = contenido.estado;
+        error.codigo = respuesta.status;
+        throw error;
+    }
+    return contenido;
+}
+
+function mostrarEstadoExperimento(datos) {
+    experimentoActual = datos;
+    const url = new URL(window.location.href);
+    url.searchParams.set("experimento", datos.identificador);
+    window.history.replaceState(null, "", url);
+    document.getElementById("progreso-experimento").hidden = false;
+    document.getElementById("barra-progreso-experimento").value = datos.porcentaje;
+    document.getElementById("texto-progreso-experimento").textContent =
+        `${datos.realizadas} de ${datos.total} ejecuciones completadas (${datos.porcentaje.toFixed(1)} %)`;
+    const tarea = datos.siguiente;
+    document.getElementById("tarea-experimento").textContent = tarea ?
+        `Siguiente: ${tarea.destinos} destinos - ${algoritmos[tarea.algoritmo].nombre} - Réplica ${tarea.replica}` :
+        "Todas las réplicas completadas";
+    document.getElementById("carpeta-experimento").textContent = "Resultados: resultados/" + datos.identificador;
+    actualizarControlesExperimento();
+}
+
+function numeroExperimental(valor, decimales = 2) {
+    return valor === null || valor === undefined ? "—" : Number(valor).toFixed(decimales);
+}
+
+function filaExperimental(tabla, valores) {
+    const fila = tabla.insertRow();
+    valores.forEach(valor => fila.insertCell().textContent = valor);
+}
+
+// =====================================================
+// GRAFICAS DE LOS EXPERIMENTOS
+// =====================================================
+
+// Dibujamos las graficas con SVG sin instalar librerias externas.
+function dibujarGraficaExperimental(id, resumen, campo, unidad, logaritmica = false) {
+    const contenedor = document.getElementById(id);
+    if (!contenedor) return;
+    contenedor.replaceChildren();
+    const escenarios = [...new Set(resumen.map(r => r.destinos))].sort((a,b) => a-b);
+    const codigos = Object.keys(algoritmos).filter(c => resumen.some(r => r.algoritmo === c));
+    const valido = v => typeof v === "number" && Number.isFinite(v) && (logaritmica ? v > 0 : v >= 0);
+    const valores = resumen.map(r => r[campo]).filter(valido);
+    if (!valores.length) {
+        contenedor.textContent = "Sin datos disponibles para esta métrica.";
+        return;
+    }
+    const transformar = v => logaritmica ? Math.log10(v) : v;
+    const minimo = logaritmica ? Math.floor(Math.log10(Math.min(...valores))) : 0;
+    const maximo = logaritmica ? Math.max(minimo + 1, Math.ceil(Math.log10(Math.max(...valores)))) :
+        (campo === "diversidad_media" ? Math.max(Math.SQRT2, ...valores) : Math.max(...valores) * 1.1 || 1);
+    const ancho = 760, alto = 300, izquierda = 82, derecha = 24, arriba = 25, abajo = 56;
+    const w = ancho-izquierda-derecha, h = alto-arriba-abajo;
+    const base = alto-abajo;
+    const paso = w / escenarios.length;
+    const x = n => izquierda + paso * (escenarios.indexOf(n) + .5);
+    const y = v => base - (transformar(v)-minimo)/(maximo-minimo)*h;
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", `0 0 ${ancho} ${alto}`);
+    svg.setAttribute("width", "100%");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", unidad + (logaritmica ? " en escala logarítmica" : " por escenario"));
+    function crear(tipo, atributos, texto, padre = svg) {
+        const e = document.createElementNS(ns, tipo);
+        Object.entries(atributos).forEach(([k,v]) => e.setAttribute(k,v));
+        if (texto !== undefined) e.textContent = texto;
+        padre.appendChild(e);
+        return e;
+    }
+    const ticks = logaritmica ? Array.from({length:maximo-minimo+1}, (_,i) => 10**(minimo+i)) :
+        Array.from({length:5}, (_,i) => maximo*i/4);
+    for (const v of ticks) {
+        crear("line", {x1:izquierda,x2:ancho-derecha,y1:y(v),y2:y(v),stroke:"#dce6ee"});
+        crear("text", {x:izquierda-9,y:y(v)+4,"text-anchor":"end","font-size":11,fill:"#29465f"},
+            v.toLocaleString("es-ES", {maximumSignificantDigits:4}));
+    }
+    crear("path", {d:`M${izquierda} ${arriba} V${base} H${ancho-derecha}`,stroke:"#70879a",fill:"none"});
+    for (const n of escenarios) crear("text", {x:x(n),y:base+19,"text-anchor":"middle","font-size":12,fill:"#29465f"},n);
+    crear("text", {x:izquierda+w/2,y:alto-8,"text-anchor":"middle","font-size":12,fill:"#29465f"},"Número de destinos");
+    crear("text", {transform:`translate(15 ${arriba+h/2}) rotate(-90)`,"text-anchor":"middle","font-size":12,fill:"#29465f"},unidad);
+    // Para el tiempo usamos logaritmo en el eje Y y conservamos los valores originales.
+    // Si falta un escenario, no unimos los puntos a traves de ese hueco.
+    for (const [j,codigo] of codigos.entries()) {
+        const a = algoritmos[codigo];
+        let anterior = null;
+        for (const n of escenarios) {
+            const r = resumen.find(f => f.destinos === n && f.algoritmo === codigo);
+            const v = r?.[campo];
+            if (!valido(v)) { anterior = null; continue; }
+            const detalle = `${a.nombre} | ${n} destinos | ${numeroExperimental(v,6)} | ${r.replicas ?? "—"} réplicas`;
+            if (logaritmica) {
+                const p = [x(n),y(v)];
+                if (anterior) crear("line", {x1:anterior[0],y1:anterior[1],x2:p[0],y2:p[1],stroke:a.color,"stroke-width":2});
+                const marca = crear("circle", {cx:p[0],cy:p[1],r:5,fill:a.color,stroke:"white","stroke-width":1});
+                crear("title", {}, detalle + (r.tiempos_agotados ? ` | ${r.tiempos_agotados} búsquedas agotaron el tiempo` : ""),marca);
+                anterior = p;
+            } else {
+                const barra = Math.min(42,paso*.75/codigos.length);
+                const bx = x(n) + (j-(codigos.length-1)/2)*barra;
+                const marca = crear("rect", {x:bx-barra*.43,y:y(v),width:barra*.86,height:Math.max(0,base-y(v)),fill:a.color});
+                crear("title", {}, detalle,marca);
+                crear("text", {x:bx,y:y(v)-5,"text-anchor":"middle","font-size":10,fill:a.color},numeroExperimental(v,3));
+            }
+        }
+    }
+    contenedor.appendChild(svg);
+}
+
+function mostrarGraficasExperimento(datos) {
+    const panel = document.getElementById("graficas-experimento");
+    // Si falta el panel, no detenemos las replicas por un fallo visual.
+    if (!panel) {
+        console.warn("Actualiza index.html: faltan las graficas experimentales.");
+        return;
+    }
+    panel.hidden = !datos.resumen.length;
+    const configuracion = datos.configuracion || {};
+    const escenarios = (configuracion.escenarios || []).join(", ");
+    const provisional = datos.calidad_provisional ?? !datos.estado.finalizado;
+    const etiquetaCalidad = document.getElementById("estado-calidad-experimento");
+    if (etiquetaCalidad) etiquetaCalidad.textContent =
+        `Experimento: ${escenarios || "—"} destinos; ${configuracion.numero_replicas ?? "—"} réplicas por algoritmo. ` +
+        (provisional ? "Métricas provisionales: se recalculan con las nuevas réplicas." : "Métricas definitivas de este experimento.") +
+        " Branch-and-Bound tiene un límite de tiempo; una búsqueda parcial no demuestra optimalidad.";
+    dibujarGraficaExperimental("grafica-tiempo-experimento", datos.resumen, "tiempo_medio_ms", "Tiempo (ms)", true);
+    dibujarGraficaExperimental("grafica-hipervolumen-experimento", datos.resumen, "hipervolumen_medio", "Hipervolumen");
+    dibujarGraficaExperimental("grafica-diversidad-experimento", datos.resumen, "diversidad_media", "Diversidad normalizada");
+    const leyenda = document.getElementById("leyenda-graficas-experimento");
+    if (!leyenda) return;
+    leyenda.replaceChildren();
+    for (const [codigo,a] of Object.entries(algoritmos)) {
+        if (!datos.resumen.some(r => r.algoritmo === codigo)) continue;
+        const texto = document.createElement("span");
+        texto.style.color = a.color;
+        texto.style.marginRight = "1.5em";
+        texto.textContent = "● " + a.nombre;
+        leyenda.appendChild(texto);
+    }
+}
+
+function mostrarResultadosExperimento(datos) {
+    tablaResumenExperimento.replaceChildren();
+    tablaReplicasExperimento.replaceChildren();
+    for (const r of datos.resumen) {
+        filaExperimental(tablaResumenExperimento, [r.destinos, algoritmos[r.algoritmo].nombre,
+            r.replicas, numeroExperimental(r.porcentaje_factibles, 1), numeroExperimental(r.tiempo_medio_ms),
+            numeroExperimental(r.tiempo_desviacion_ms), numeroExperimental(r.memoria_maxima_kib),
+            numeroExperimental(r.distancia_minima_media, 4), numeroExperimental(r.riesgo_minimo_medio, 5),
+            numeroExperimental(r.recargas_minimas_media), numeroExperimental(r.pareto_medio),
+            numeroExperimental(r.hipervolumen_medio, 6), numeroExperimental(r.diversidad_media, 6)]);
+    }
+    for (const r of datos.replicas) {
+        filaExperimental(tablaReplicasExperimento, [r.destinos, algoritmos[r.algoritmo].nombre,
+            r.replica, r.semilla ?? "—", r.factible ? "Sí" : "No", numeroExperimental(r.tiempo_ms),
+            numeroExperimental(r.memoria_pico_kib), numeroExperimental(r.distancia_minima, 4),
+            numeroExperimental(r.riesgo_minimo, 5), r.recargas_minimas ?? "—", r.total_pareto,
+            numeroExperimental(r.hipervolumen, 6), numeroExperimental(r.diversidad, 6)]);
+    }
+    document.getElementById("resultados-experimento").hidden = false;
+    mostrarEstadoExperimento(datos.estado);
+    // Un problema al dibujar no debe impedir guardar o ejecutar replicas.
+    try {
+        mostrarGraficasExperimento(datos);
+    } catch (error) {
+        console.error("Error al dibujar las graficas experimentales:", error);
+    }
+}
+
+async function consultarResultadosExperimento() {
+    const datos = await peticionExperimento("/experimentos/resultados?identificador=" +
+        encodeURIComponent(experimentoActual.identificador));
+    mostrarResultadosExperimento(datos);
+}
+
+// Cada peticion ejecuta una replica. Esperamos a que termine antes de lanzar otra.
+async function recorrerExperimento() {
+    while (!pausaSolicitada && !experimentoActual.finalizado) {
+        const tarea = experimentoActual.siguiente;
+        estadoExperimento.textContent = `Ejecutando ${algoritmos[tarea.algoritmo].nombre}, ${tarea.destinos} destinos, réplica ${tarea.replica}...`;
+        const datos = await peticionExperimento("/experimentos/siguiente", {
+            identificador: experimentoActual.identificador,
+            realizadas: experimentoActual.realizadas
+        });
+        mostrarEstadoExperimento(datos.estado);
+        await consultarResultadosExperimento();
+    }
+    estadoExperimento.textContent = experimentoActual.finalizado ?
+        "Experimento finalizado. Resultados guardados en JSON y CSV." :
+        "Experimento pausado. Pulsa Continuar para ejecutar la siguiente réplica.";
+}
+
+async function gestionarExperimento(nuevo) {
+    if (experimentoEnMarcha || ejecutando) return;
+    const configuracion = configuracionExperimento();
+    if (nuevo && !configuracionValida(configuracion)) return;
+    if (!nuevo && (!experimentoActual || experimentoActual.finalizado)) return;
+    experimentoEnMarcha = true;
+    pausaSolicitada = false;
+    actualizarControlesExperimento();
+    try {
+        if (nuevo) {
+            experimentoActual = null;
+            tablaResumenExperimento.replaceChildren();
+            tablaReplicasExperimento.replaceChildren();
+            document.getElementById("resultados-experimento").hidden = true;
+            estadoExperimento.textContent = "Preparando experimento...";
+            mostrarEstadoExperimento(await peticionExperimento("/experimentos/iniciar", configuracion));
+        } else {
+            // Consultamos el servidor por si una replica termino tras un fallo de red.
+            await consultarResultadosExperimento();
+        }
+        await recorrerExperimento();
+    } catch (error) {
+        if (error.estado) mostrarEstadoExperimento(error.estado);
+        if (error.codigo === 404) experimentoActual = null;
+        estadoExperimento.textContent = "Error: " + error.message +
+            (experimentoActual && !experimentoActual.finalizado ? ". Puedes pulsar Continuar para consultar el progreso." : "");
+        console.error(error);
+    } finally {
+        experimentoEnMarcha = false;
+        actualizarControlesExperimento();
+    }
+}
+
+formularioExperimento.addEventListener("submit", e => e.preventDefault());
+formularioExperimento.addEventListener("input", actualizarControlesExperimento);
+iniciarExperimento.addEventListener("click", () => gestionarExperimento(true));
+continuarExperimento.addEventListener("click", () => gestionarExperimento(false));
+pausarExperimento.addEventListener("click", () => {
+    pausaSolicitada = true;
+    estadoExperimento.textContent = "Pausa solicitada. Se guardará la réplica en curso antes de detenerse.";
+    actualizarControlesExperimento();
+});
+estadoExperimento.textContent = "Selecciona la configuración e inicia el experimento.";
+actualizarControlesExperimento();
+
+// Recuperamos un experimento que sigue en memoria de Flask tras recargar la pagina.
+// No ejecutamos ninguna replica hasta que el usuario pulse Continuar.
+async function recuperarExperimento() {
+    const identificador = new URLSearchParams(window.location.search).get("experimento");
+    if (!identificador) return;
+    experimentoEnMarcha = true;
+    actualizarControlesExperimento();
+    try {
+        const datos = await peticionExperimento("/experimentos/resultados?identificador=" + encodeURIComponent(identificador));
+        const config = datos.configuracion;
+        for (const entrada of entradasExperimento) {
+            if (entrada.name === "escenario_experimento") entrada.checked = config.escenarios.includes(Number(entrada.value));
+            if (entrada.name === "algoritmo_experimento") entrada.checked = config.algoritmos.includes(entrada.value);
+        }
+        replicasExperimento.value = config.numero_replicas;
+        mostrarResultadosExperimento(datos);
+        estadoExperimento.textContent = datos.estado.finalizado ?
+            "Experimento finalizado. Resultados recuperados." :
+            "Experimento recuperado. Pulsa Continuar para ejecutar la siguiente réplica.";
+    } catch (error) {
+        experimentoActual = null;
+        estadoExperimento.textContent = "No se pudo recuperar el experimento: " + error.message;
+        console.error(error);
+    } finally {
+        experimentoEnMarcha = false;
+        actualizarControlesExperimento();
+    }
+}
+recuperarExperimento();

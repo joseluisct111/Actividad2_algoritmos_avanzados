@@ -143,6 +143,109 @@
         </form>
 
 
+        <!-- CONFIGURACION DE LOS EXPERIMENTOS -->
+
+        <section id="experimentacion" class="panel">
+
+            <h2>Experimentación</h2>
+            <p>Selecciona los escenarios y algoritmos para realizar las réplicas.</p>
+
+            <form id="configuracion-experimentos">
+                <div class="contenedor-configuracion-experimentos">
+                    <fieldset class="bloque-configuracion">
+                        <legend>Escenarios</legend>
+                        {% for n in [10, 15, 20, 25] %}
+                        {% set archivo = 'escenario_' ~ n ~ '.json' %}
+                        <label>
+                            <input type="checkbox" name="escenario_experimento"
+                                   value="{{ n }}" {% if archivo in instancias %}checked{% else %}disabled{% endif %}>
+                            {{ n }} destinos
+                            {% if archivo not in instancias %}(no disponible){% endif %}
+                        </label>
+                        {% endfor %}
+                    </fieldset>
+                    <fieldset class="bloque-configuracion">
+                        <legend>Algoritmos</legend>
+                        <label><input type="checkbox" name="algoritmo_experimento" value="exact_bb" checked> Branch-and-Bound</label>
+                        <label><input type="checkbox" name="algoritmo_experimento" value="geo_heuristic" checked> Heurística geométrica</label>
+                        <label><input type="checkbox" name="algoritmo_experimento" value="metaheuristic" checked> Simulated Annealing</label>
+                    </fieldset>
+                    <div class="bloque-configuracion">
+                        <label for="replicas-experimento">Número de réplicas</label>
+                        <input type="number" id="replicas-experimento" name="replicas_experimento"
+                               min="1" max="10" step="1" value="5" required>
+                        <p>Total de ejecuciones: <strong id="total-ejecuciones-experimento">{{ (instancias | select('in', ['escenario_10.json', 'escenario_15.json', 'escenario_20.json', 'escenario_25.json']) | list | length) * 15 }}</strong></p>
+                    </div>
+                </div>
+                <div class="acciones">
+                    <button type="button" id="iniciar-experimento" disabled>Iniciar experimento</button>
+                    <button type="button" id="pausar-experimento" disabled>Pausar</button>
+                    <button type="button" id="continuar-experimento" disabled>Continuar</button>
+                </div>
+                <p id="estado-experimento" role="status" aria-live="polite">Pendiente de conectar el módulo JavaScript de experimentación.</p>
+            </form>
+
+            <!-- PROGRESO DE LAS REPLICAS -->
+            <div id="progreso-experimento" hidden>
+                <h3>Progreso del experimento</h3>
+                <label for="barra-progreso-experimento" id="texto-progreso-experimento">0 ejecuciones completadas</label>
+                <progress id="barra-progreso-experimento" value="0" max="100"></progress>
+                <p id="tarea-experimento"></p>
+                <p id="carpeta-experimento"></p>
+            </div>
+
+            <!-- RESULTADOS ACUMULADOS -->
+            <div id="resultados-experimento" hidden>
+                <h3>Resumen por escenario y algoritmo</h3>
+                <div class="tabla-medicion">
+                    <table>
+                        <thead><tr>
+                            <th>Destinos</th><th>Algoritmo</th><th>Réplicas</th>
+                            <th>Factibles (%)</th><th>Tiempo medio (ms)</th><th>Desv. típica (ms)</th>
+                            <th>Memoria máxima (KiB)</th><th>Distancia mínima media</th>
+                            <th>Riesgo mínimo medio</th><th>Recargas mínimas medias</th><th>Pareto medio</th>
+                            <th>Hipervolumen medio</th><th>Diversidad media</th>
+                        </tr></thead>
+                        <tbody id="tabla-resumen-experimento"></tbody>
+                    </table>
+                </div>
+                <!-- GRAFICAS DE LOS RESULTADOS EXPERIMENTALES -->
+                <div id="graficas-experimento" hidden>
+                    <h3>Gráficas experimentales</h3>
+                    <p id="estado-calidad-experimento"></p>
+                    <div class="grafica-experimental">
+                        <h4>Tiempo medio de ejecución (escala logarítmica)</h4>
+                        <div id="grafica-tiempo-experimento"></div>
+                    </div>
+                    <div class="contenedor-pareto">
+                        <div class="grafica-experimental">
+                            <h4>Hipervolumen dominado medio</h4>
+                            <div id="grafica-hipervolumen-experimento"></div>
+                        </div>
+                        <div class="grafica-experimental">
+                            <h4>Diversidad media normalizada</h4>
+                            <div id="grafica-diversidad-experimento"></div>
+                        </div>
+                    </div>
+                    <p>Las referencias del hipervolumen y los límites de normalización son comunes por escenario. El hipervolumen bruto se compara entre algoritmos del mismo escenario.</p>
+                    <div id="leyenda-graficas-experimento"></div>
+                </div>
+                <h3>Detalle de las réplicas</h3>
+                <div class="tabla-medicion">
+                    <table>
+                        <thead><tr>
+                            <th>Destinos</th><th>Algoritmo</th><th>Réplica</th><th>Semilla</th>
+                            <th>Factible</th><th>Tiempo (ms)</th><th>Memoria pico (KiB)</th>
+                            <th>Distancia mínima</th><th>Riesgo mínimo</th><th>Recargas mínimas</th><th>Pareto</th>
+                            <th>Hipervolumen</th><th>Diversidad</th>
+                        </tr></thead>
+                        <tbody id="tabla-replicas-experimento"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+
         <!-- RESULTADOS DE LOS ALGORITMOS -->
 
         <section id="resultados">
