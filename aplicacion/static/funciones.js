@@ -401,6 +401,11 @@ async function cargarRutaPrueba(instancia, solicitud) {
 // Reutilizamos los datos de las rutas de prueba y de los algoritmos
 function mostrarDatosRuta(datos) {
 
+    const etiqueta = document.getElementById("algoritmo-ruta");
+    etiqueta.hidden = !datos.identificador_ruta;
+    etiqueta.textContent = datos.identificador_ruta || "";
+    etiqueta.className = "nota " + (datos.codigo_algoritmo === "geo_heuristic" ? "color-hg" : "color-bb");
+
     tablaMetricasRuta.replaceChildren();
     tablaTrayectos.replaceChildren();
     graficaBateria.replaceChildren();
@@ -750,6 +755,7 @@ async function visualizarEscenario() {
     }
 
     const solicitud = ++solicitudActual;
+    document.getElementById("algoritmo-ruta").hidden = true;
 
     estado.textContent = "Cargando escenario...";
 
@@ -875,7 +881,7 @@ async function visualizarEscenario() {
 
 
 // =====================================================
-// EJECUTAR BRANCH AND BOUND
+// EJECUTAR LOS ALGORITMOS
 // =====================================================
 
 const botonEjecutar = document.getElementById("ejecutar");
@@ -886,7 +892,11 @@ const resumenPareto = document.getElementById("resumen-pareto");
 const opcionRutaAlgoritmo = document.getElementById("opcion-ruta-algoritmo");
 
 // Guardamos las soluciones para no volver a ejecutar el algoritmo
-let resultadoBranchBound = null;
+const algoritmos = {
+    exact_bb: { nombre: "Branch-and-Bound", prefijo: "BB", clase: "bb", color: "#2E74B5" },
+    geo_heuristic: { nombre: "Heurística geométrica", prefijo: "HG", clase: "hg", color: "#219653" }
+};
+let resultadosAlgoritmos = {};
 let solucionSeleccionada = null;
 let ejecutando = false;
 
@@ -897,7 +907,7 @@ function limpiarResultados() {
     // Invalidamos las solicitudes anteriores
     solicitudActual++;
 
-    resultadoBranchBound = null;
+    resultadosAlgoritmos = {};
     solucionSeleccionada = null;
 
     for (const fila of tablaResultados.rows) {
@@ -907,6 +917,14 @@ function limpiarResultados() {
     }
 
     panelPareto.hidden = true;
+    document.getElementById("leyenda-pareto").hidden = true;
+    document.getElementById("algoritmo-ruta").hidden = true;
+    for (const id of ["bb", "hg"]) {
+        document.getElementById("estadisticas-" + id).hidden = true;
+        document.getElementById("tabla-estadisticas-" + id).replaceChildren();
+        document.getElementById("estado-busqueda-" + id).textContent = "";
+    }
+    document.getElementById("tabla-ponderaciones-hg").replaceChildren();
     tablaPareto.replaceChildren();
     resumenPareto.textContent = "";
     document.getElementById("grafica-pareto").replaceChildren();
@@ -927,101 +945,72 @@ function limpiarResultados() {
 
 async function ejecutarAlgoritmos() {
 
+    if (ejecutando) return;
+
     const instancia = selectorInstancia.value;
-    const opcionBB = document.querySelector(
-        'input[name="algoritmo"][value="exact_bb"]'
-    );
+    const seleccion = Array.from(document.querySelectorAll(
+        'input[name="algoritmo"]:checked'
+    )).filter(opcion => algoritmos[opcion.value]);
 
-    if (ejecutando) {
+    if (!instancia || !seleccion.length) {
+        estado.textContent = "Selecciona una instancia y al menos un algoritmo";
         return;
     }
 
-    if (!instancia) {
-        estado.textContent = "Selecciona una instancia";
-        return;
-    }
-
-    if (!opcionBB.checked) {
-        estado.textContent = "Selecciona Branch-and-Bound";
-        return;
-    }
-
-    // Desactivamos los controles mientras se ejecuta el algoritmo
+    // Ejecutamos uno detras de otro para no mezclar las mediciones
     ejecutando = true;
-    botonEjecutar.disabled = true;
-    botonVisualizar.disabled = true;
-    selectorInstancia.disabled = true;
-    opcionBB.disabled = true;
-
-    const estadosOpciones = Array.from(opciones, opcion => opcion.disabled);
+    const controles = [botonEjecutar, botonVisualizar, selectorInstancia,
+        ...document.querySelectorAll('input[name="algoritmo"]'), ...opciones];
+    const estados = controles.map(control => control.disabled);
     const volverAlOriginal = limpiarResultados();
-    opciones.forEach(opcion => opcion.disabled = true);
+    controles.forEach(control => control.disabled = true);
+    const errores = [];
 
     try {
-
-        // Si estabamos viendo una ruta calculada, volvemos al escenario
-        // original antes de realizar una nueva busqueda
-        if (volverAlOriginal) {
+        // Actualizamos la vista antes de comenzar la medicion
+        if (volverAlOriginal || graficaEscenario.children.length) {
             await visualizarEscenario();
         }
 
-        estado.textContent = "Ejecutando Branch-and-Bound...";
-
-        const respuesta = await fetch("/ejecutar", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                instancia: instancia,
-                algoritmo: "exact_bb"
-            })
-        });
-
-        if (!respuesta.ok) {
-            const error = await respuesta.json().catch(() => ({}));
-            throw new Error(error.error || "Error de ejecución: " + respuesta.status);
+        for (const opcion of seleccion) {
+            const codigo = opcion.value;
+            estado.textContent = "Ejecutando " + algoritmos[codigo].nombre + "...";
+            try {
+                const respuesta = await fetch("/ejecutar", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ instancia, algoritmo: codigo })
+                });
+                if (!respuesta.ok) {
+                    const error = await respuesta.json().catch(() => ({}));
+                    throw new Error(error.error || "Error HTTP " + respuesta.status);
+                }
+                const resultado = await respuesta.json();
+                resultadosAlgoritmos[codigo] = resultado;
+                mostrarResultados(resultado, codigo);
+                if (codigo === "exact_bb") {
+                    mostrarEstadisticasBB(resultado);
+                } else {
+                    mostrarEstadisticasHG(resultado);
+                }
+            } catch (error) {
+                errores.push(algoritmos[codigo].nombre + ": " + error.message);
+                console.error(error);
+            }
         }
 
-        const resultado = await respuesta.json();
-
-        // Guardamos los resultados para poder seleccionar cualquier ruta
-        resultadoBranchBound = resultado;
-
-        mostrarResultados(resultado);
-        mostrarPareto(resultado);
-        dibujarGraficaPareto(resultado.pareto);
-        mostrarEstadisticasBB(resultado);
-
-        if (!resultado.factible) {
-            estado.textContent = resultado.busqueda_completa
-                ? "Búsqueda completada sin encontrar rutas factibles"
-                : "Tiempo agotado. No se ha encontrado ninguna ruta factible";
-        } else if (resultado.busqueda_completa) {
-            estado.textContent = "Búsqueda completada. Soluciones de Pareto: " +
-                resultado.total_pareto;
-        } else {
-            estado.textContent = "Tiempo agotado. Resultados parciales";
-        }
-
+        mostrarPareto();
+        dibujarGraficaPareto(obtenerSoluciones());
+        estado.textContent = "Ejecución finalizada. " + resumenPareto.textContent;
+        if (errores.length) estado.textContent += " | " + errores.join(" | ");
     } catch (error) {
         estado.textContent = error.message;
         console.error(error);
     } finally {
-
         ejecutando = false;
-        botonEjecutar.disabled = false;
-        botonVisualizar.disabled = false;
-        selectorInstancia.disabled = false;
-        opcionBB.disabled = false;
-
-        opciones.forEach(function (opcion, indice) {
-            opcion.disabled = estadosOpciones[indice];
-        });
+        controles.forEach((control, indice) => control.disabled = estados[indice]);
         opcionRutaAlgoritmo.disabled = true;
-
     }
-
 }
 
 
@@ -1029,10 +1018,10 @@ async function ejecutarAlgoritmos() {
 // MOSTRAR LOS RESULTADOS DEL ALGORITMO
 // =====================================================
 
-function mostrarResultados(resultado) {
+function mostrarResultados(resultado, codigo) {
 
-    // La primera fila corresponde a Branch and Bound
-    const fila = tablaResultados.rows[0];
+    // Buscamos la fila correspondiente al algoritmo
+    const fila = tablaResultados.querySelector(`tr[data-algoritmo="${codigo}"]`);
     const ruta = resultado.mejor_ruta;
 
     fila.cells[1].textContent = ruta ? ruta.distancia_total.toFixed(2) : "-";
@@ -1048,39 +1037,57 @@ function mostrarResultados(resultado) {
 // MOSTRAR LAS SOLUCIONES DEL FRENTE DE PARETO
 // =====================================================
 
-function mostrarPareto(resultado) {
+// Juntamos los frentes sin eliminar soluciones de otros algoritmos
+function obtenerSoluciones() {
+    const soluciones = [];
+    for (const [codigo, resultado] of Object.entries(resultadosAlgoritmos)) {
+        resultado.pareto.forEach((solucion, indice) => {
+            soluciones.push({ ...solucion, codigo, indice,
+                etiqueta: algoritmos[codigo].prefijo + "-S" + (indice + 1) });
+        });
+    }
+    return soluciones;
+}
 
+function mostrarPareto() {
     tablaPareto.replaceChildren();
-    panelPareto.hidden = false;
+    panelPareto.hidden = Object.keys(resultadosAlgoritmos).length === 0;
+    resumenPareto.textContent = Object.entries(resultadosAlgoritmos).map(([codigo, r]) =>
+        algoritmos[codigo].nombre + ": " + r.total_pareto + " soluciones" +
+        (codigo === "exact_bb" && !r.busqueda_completa ? " (búsqueda parcial)" : "")
+    ).join(" | ");
 
-    resumenPareto.textContent = resultado.algoritmo + " - " +
-        resultado.total_pareto + " soluciones no dominadas" +
-        (resultado.busqueda_completa ? "" : " (búsqueda parcial)");
+    const leyenda = document.getElementById("leyenda-pareto");
+    leyenda.replaceChildren();
+    for (const codigo of Object.keys(resultadosAlgoritmos)) {
+        const info = algoritmos[codigo];
+        const elemento = document.createElement("span");
+        elemento.className = "elemento-leyenda color-" + info.clase;
+        const punto = document.createElement("span");
+        punto.className = "punto-leyenda punto-" + info.clase;
+        elemento.append(punto, info.nombre);
+        leyenda.appendChild(elemento);
+    }
+    leyenda.hidden = panelPareto.hidden;
 
-    resultado.pareto.forEach(function (solucion, indice) {
-
+    for (const solucion of obtenerSoluciones()) {
+        const info = algoritmos[solucion.codigo];
         const fila = tablaPareto.insertRow();
-
-        fila.insertCell().textContent = "Solución " + (indice + 1);
+        fila.insertCell().textContent = info.nombre;
+        const celda = fila.insertCell();
+        celda.textContent = solucion.etiqueta;
+        celda.className = "solucion-" + info.clase;
         fila.insertCell().textContent = solucion.distancia_total.toFixed(2);
         fila.insertCell().textContent = solucion.riesgo_total.toFixed(5);
         fila.insertCell().textContent = solucion.numero_recargas;
         fila.insertCell().textContent = solucion.bateria_restante.toFixed(2);
-
-        // Añadimos un boton para representar cada ruta
         const boton = document.createElement("button");
         boton.type = "button";
         boton.textContent = "Visualizar";
-        boton.className = "boton-solucion";
-
-        boton.addEventListener("click", function () {
-            visualizarSolucion(indice);
-        });
-
+        boton.className = "boton-solucion boton-" + info.clase;
+        boton.addEventListener("click", () => visualizarSolucion(solucion.codigo, solucion.indice));
         fila.insertCell().appendChild(boton);
-
-    });
-
+    }
 }
 
 
@@ -1117,8 +1124,8 @@ function dibujarGraficaPareto(soluciones) {
     let riesgoMax = Math.max(...riesgos);
 
     // Dejamos un margen para que los puntos no toquen los bordes
-    const margenDistancia = (distanciaMax - distanciaMin) * 0.15 || 1;
-    const margenRiesgo = (riesgoMax - riesgoMin) * 0.15 || 0.1;
+    const margenDistancia = distanciaMax - distanciaMin < 1e-9 ? 1 : (distanciaMax - distanciaMin) * 0.15;
+    const margenRiesgo = riesgoMax - riesgoMin < 1e-9 ? 0.1 : (riesgoMax - riesgoMin) * 0.15;
 
     distanciaMin = Math.max(0, distanciaMin - margenDistancia);
     distanciaMax += margenDistancia;
@@ -1201,27 +1208,34 @@ function dibujarGraficaPareto(soluciones) {
         "text-anchor": "middle", "font-size": 13
     }, "Riesgo acumulado");
 
-    // Cada punto corresponde a una solucion no dominada
-    soluciones.forEach(function (solucion, indice) {
-        const x = calcularX(solucion.distancia_total);
-        const y = calcularY(solucion.riesgo_total);
+    // Agrupamos puntos coincidentes para que no se oculten entre si
+    const grupos = new Map();
+    for (const solucion of soluciones) {
+        const clave = solucion.distancia_total.toFixed(9) + ":" + solucion.riesgo_total.toFixed(9);
+        if (!grupos.has(clave)) grupos.set(clave, []);
+        grupos.get(clave).push(solucion);
+    }
+    for (const grupo of grupos.values()) {
+        const x = calcularX(grupo[0].distancia_total);
+        const y = calcularY(grupo[0].riesgo_total);
+        const codigos = [...new Set(grupo.map(s => s.codigo))];
         const circulo = crearElemento("circle", {
-            cx: x, cy: y, r: 6, fill: "#2E74B5"
+            cx: x, cy: y, r: 6, fill: algoritmos[codigos[0]].color,
+            stroke: codigos.length > 1 ? algoritmos[codigos[1]].color : "none",
+            "stroke-width": codigos.length > 1 ? 4 : 0
         });
-
-        // Mostramos los objetivos al pasar el raton sobre el punto
         const detalle = document.createElementNS(espacioSVG, "title");
-        detalle.textContent = "Solución " + (indice + 1) +
-            "\nDistancia: " + solucion.distancia_total.toFixed(2) +
-            "\nRiesgo: " + solucion.riesgo_total.toFixed(5) +
-            "\nRecargas: " + solucion.numero_recargas;
+        detalle.textContent = grupo.map(s => s.etiqueta +
+            " | Distancia: " + s.distancia_total.toFixed(2) +
+            " | Riesgo: " + s.riesgo_total.toFixed(5) +
+            " | Recargas: " + s.numero_recargas).join("\n");
         circulo.appendChild(detalle);
-
         crearElemento("text", {
-            x: x + 10, y: y - 10,
-            "font-size": 12, fill: "#235e96"
-        }, "S" + (indice + 1));
-    });
+            x: x + (x > ancho / 2 ? -10 : 10), y: y - 10,
+            "text-anchor": x > ancho / 2 ? "end" : "start",
+            "font-size": 11, fill: "#435b63"
+        }, grupo.map(s => s.etiqueta).join(" / "));
+    }
 
     contenedor.appendChild(svg);
 
@@ -1232,38 +1246,24 @@ function dibujarGraficaPareto(soluciones) {
 // VISUALIZAR UNA SOLUCION DEL ALGORITMO
 // =====================================================
 
-async function visualizarSolucion(indice) {
-
-    if (ejecutando || !resultadoBranchBound ||
-        resultadoBranchBound.instancia !== selectorInstancia.value ||
-        !resultadoBranchBound.pareto[indice]) {
-        return;
-    }
-
-    solucionSeleccionada = indice;
+async function visualizarSolucion(codigo, indice) {
+    const resultado = resultadosAlgoritmos[codigo];
+    if (ejecutando || !resultado || resultado.instancia !== selectorInstancia.value || !resultado.pareto[indice]) return;
+    const seleccion = { codigo, indice };
+    solucionSeleccionada = seleccion;
     opcionRutaAlgoritmo.disabled = false;
     opcionRutaAlgoritmo.checked = true;
-
     await visualizarRutaAlgoritmo();
-
-    // Nos desplazamos al escenario si seguimos viendo esta solucion
-    if (opcionRutaAlgoritmo.checked && solucionSeleccionada === indice) {
-        document.getElementById("escenario").scrollIntoView({
-            behavior: "smooth"
-        });
+    if (opcionRutaAlgoritmo.checked && solucionSeleccionada === seleccion) {
+        document.getElementById("escenario").scrollIntoView({ behavior: "smooth" });
     }
-
 }
 
-
 async function visualizarRutaAlgoritmo() {
-
-    if (!resultadoBranchBound || solucionSeleccionada === null) {
-        return;
-    }
-
-    const resultado = resultadoBranchBound;
-    const indice = solucionSeleccionada;
+    if (!solucionSeleccionada) return;
+    const { codigo, indice } = solucionSeleccionada;
+    const resultado = resultadosAlgoritmos[codigo];
+    if (!resultado) return;
     const solucion = resultado.pareto[indice];
     const instancia = selectorInstancia.value;
 
@@ -1274,6 +1274,7 @@ async function visualizarRutaAlgoritmo() {
     // Identificamos la solicitud para no mostrar imagenes antiguas
     const solicitud = ++solicitudActual;
     estado.textContent = "Cargando ruta del algoritmo...";
+    document.getElementById("algoritmo-ruta").hidden = true;
 
     datosOriginales.hidden = true;
     datosAristas.hidden = true;
@@ -1313,7 +1314,7 @@ async function visualizarRutaAlgoritmo() {
 
         const urlImagen = URL.createObjectURL(archivo);
         const imagen = document.createElement("img");
-        imagen.alt = "Ruta obtenida por Branch-and-Bound";
+        imagen.alt = "Ruta obtenida por " + algoritmos[codigo].nombre;
 
         // Esperamos a que la imagen se cargue y liberamos su URL temporal
         try {
@@ -1335,11 +1336,13 @@ async function visualizarRutaAlgoritmo() {
         // Reutilizamos las tablas y la grafica de bateria existentes
         mostrarDatosRuta({
             ...solucion,
-            capacidad_bateria: resultado.capacidad_bateria
+            capacidad_bateria: resultado.capacidad_bateria,
+            codigo_algoritmo: codigo,
+            identificador_ruta: algoritmos[codigo].nombre + " - " + algoritmos[codigo].prefijo + "-S" + (indice + 1)
         });
 
         estado.textContent = "Visualizando solución " + (indice + 1) +
-            " de Branch-and-Bound";
+            " de " + algoritmos[codigo].nombre;
 
     } catch (error) {
         if (solicitud === solicitudActual) {
@@ -1376,9 +1379,9 @@ selectorInstancia.addEventListener("change", async function () {
     await visualizarEscenario();
 });
 
-// De momento solo esta implementado Branch and Bound
+// Habilitamos los dos algoritmos que ya tenemos implementados
 document.querySelectorAll('input[name="algoritmo"]').forEach(function (opcion) {
-    if (opcion.value !== "exact_bb") {
+    if (!algoritmos[opcion.value]) {
         opcion.checked = false;
         opcion.disabled = true;
     }
@@ -1466,15 +1469,40 @@ function mostrarEstadisticasBB(resultado) {
 
 }
 
-// Ocultamos las estadisticas al cambiar de escenario
-selectorInstancia.addEventListener("change", function () {
+// =====================================================
+// MOSTRAR LAS ESTADISTICAS DE LA HEURISTICA GEOMETRICA
+// =====================================================
 
-    document.getElementById(
-        "estadisticas-bb"
-    ).hidden = true;
-
-    document.getElementById(
-        "tabla-estadisticas-bb"
-    ).replaceChildren();
-
-});
+function mostrarEstadisticasHG(resultado) {
+    const tabla = document.getElementById("tabla-estadisticas-hg");
+    tabla.replaceChildren();
+    const estadisticas = [
+        ["Intentos realizados", resultado.intentos],
+        ["Semilla", resultado.semilla],
+        ["Candidatos evaluados", resultado.candidatos_evaluados],
+        ["Candidatos descartados", resultado.candidatos_descartados],
+        ["Soluciones factibles", resultado.soluciones_encontradas],
+        ["Soluciones no dominadas", resultado.total_pareto],
+        ["Destinos intermedios (todos los intentos)", resultado.destinos_intermedios_visitados],
+        ["Intermedios en la mejor ruta", resultado.intermedios_mejor_ruta],
+        ["Mejor intento", resultado.mejor_intento],
+        ["Mejor alfa", resultado.mejor_alfa]
+    ];
+    for (const [indicador, valor] of estadisticas) {
+        const fila = tabla.insertRow();
+        fila.insertCell().textContent = indicador;
+        fila.insertCell().textContent = valor == null ? "-" : valor.toLocaleString("es-ES");
+    }
+    const ponderaciones = document.getElementById("tabla-ponderaciones-hg");
+    ponderaciones.replaceChildren();
+    for (const [alfa, datos] of Object.entries(resultado.estadisticas_alfa).sort((a,b) => Number(b[0]) - Number(a[0]))) {
+        const fila = ponderaciones.insertRow();
+        fila.insertCell().textContent = Number(alfa).toFixed(2);
+        fila.insertCell().textContent = datos.intentos;
+        fila.insertCell().textContent = datos.soluciones_factibles;
+    }
+    const mensaje = document.getElementById("estado-busqueda-hg");
+    mensaje.textContent = resultado.factible ? "Intentos completados. Frente aproximado" : "Intentos completados sin rutas factibles";
+    mensaje.style.color = resultado.factible ? "green" : "#d97706";
+    document.getElementById("estadisticas-hg").hidden = false;
+}

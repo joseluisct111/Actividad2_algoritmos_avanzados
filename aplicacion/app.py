@@ -10,6 +10,8 @@ from exact_bb.branch_and_bound import branch_and_bound
 from comun.metricas import medir_algoritmo
 from pathlib import Path
 from io import BytesIO
+from exact_bb.branch_and_bound import branch_and_bound
+from geo_heuristic.heuristica_geometrica import heuristica_geometrica
 
 # Importamos nuestros modulos comunes
 from comun.lector_instancias import cargar_instancia
@@ -439,16 +441,17 @@ def mostrar_datos_ruta(nombre):
     # Devolvemos los resultados a JavaScript
     return jsonify(resultado)
 # =====================================================
-# EJECUTAR LOS ALGORITMOS
+# EJECUTAR EL ALGORITMO SELECCIONADO
 # =====================================================
 
 @app.route("/ejecutar", methods=["POST"])
-def ejecutar_algoritmo():
+def ejecutar():
 
-    # Recibimos los datos seleccionados por el usuario
+    # Recibimos los datos enviados desde la aplicacion
     datos = request.get_json(silent=True) or {}
 
     nombre = datos.get("instancia")
+
     algoritmo = datos.get("algoritmo")
 
     # Comprobamos que el escenario existe
@@ -456,43 +459,68 @@ def ejecutar_algoritmo():
 
         return jsonify({
             "error": "El escenario seleccionado no existe"
-        }), 404
-
-    # De momento solo tenemos implementado Branch and Bound
-    if algoritmo != "exact_bb":
-
-        return jsonify({
-            "error": "El algoritmo todavia no esta disponible"
         }), 400
 
-    # Cargamos los datos del escenario
+    # Comprobamos que el algoritmo esta disponible
+    if algoritmo not in ("exact_bb", "geo_heuristic"):
+
+        return jsonify({
+            "error": "El algoritmo no esta disponible"
+        }), 400
+
+    # Cargamos los datos del escenario seleccionado
     instancia = cargar_instancia(
         ruta_instancias / nombre
     )
 
-    # Comprobamos que el escenario tiene definida
-    # la capacidad y el consumo de la bateria
+    # Comprobamos que el escenario tiene los datos
+    # necesarios para controlar la autonomia del dron
     if (
         "capacidad_bateria" not in instancia or
         "consumo_por_distancia" not in instancia
     ):
 
         return jsonify({
-            "error": "El escenario no tiene configurada la bateria"
+            "error": "El escenario no tiene datos de autonomia"
         }), 400
 
-    # Construimos el grafo dirigido
+    # Construimos el grafo con las aristas permitidas
     G = construir_grafo(instancia)
 
-    # Ejecutamos Branch and Bound y medimos
-    # el tiempo y la memoria utilizados
-    resultado = medir_algoritmo(
-        branch_and_bound,
-        G,
-        tiempo_maximo=10
-    )
 
-    # Añadimos los datos generales del escenario
+    # =================================================
+    # EJECUTAR BRANCH AND BOUND
+    # =================================================
+
+    if algoritmo == "exact_bb":
+
+        resultado = medir_algoritmo(
+            branch_and_bound,
+            G,
+            tiempo_maximo=10
+        )
+
+
+    # =================================================
+    # EJECUTAR LA HEURISTICA GEOMETRICA
+    # =================================================
+
+    elif algoritmo == "geo_heuristic":
+
+        resultado = medir_algoritmo(
+            heuristica_geometrica,
+            G,
+            intentos=500,
+            semilla=42
+        )
+
+
+    # =================================================
+    # DEVOLVER LOS RESULTADOS
+    # =================================================
+
+    # Añadimos los datos del escenario para poder
+    # mostrar los resultados en nuestra aplicacion
     resultado["nombre_escenario"] = instancia["nombre"]
 
     resultado["capacidad_bateria"] = (
@@ -501,9 +529,10 @@ def ejecutar_algoritmo():
 
     resultado["instancia"] = nombre
 
-    # Devolvemos los resultados a la aplicacion
-    return jsonify(resultado)
+    resultado["codigo_algoritmo"] = algoritmo
 
+    # Devolvemos los resultados en formato JSON
+    return jsonify(resultado)
 # =====================================================
 # VISUALIZAR UNA RUTA OBTENIDA POR LOS ALGORITMOS
 # =====================================================

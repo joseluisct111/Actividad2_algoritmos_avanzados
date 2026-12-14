@@ -624,3 +624,142 @@ figure > div {
     font-weight: 600;
     margin-bottom: 0;
 }
+
+/* =====================================================
+   COMPARACION DE LOS ALGORITMOS
+   ===================================================== */
+
+/* Colores que utilizamos para diferenciar los algoritmos */
+
+.color-bb {
+    color: #2E74B5;
+}
+
+.color-hg {
+    color: #219653;
+}
+
+
+/* =====================================================
+   LEYENDA DEL FRENTE DE PARETO
+   ===================================================== */
+
+#leyenda-pareto {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 15px 0;
+    font-size: 0.85rem;
+}
+
+#leyenda-pareto[hidden] {
+    display: none;
+}
+
+.elemento-leyenda {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.punto-leyenda {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.punto-bb {
+    background-color: #2E74B5;
+}
+
+.punto-hg {
+    background-color: #219653;
+}
+
+
+/* =====================================================
+   ESTADISTICAS DE LOS ALGORITMOS
+   ===================================================== */
+
+#estadisticas-bb,
+#estadisticas-hg {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #dce7ef;
+}
+
+#estadisticas-bb h3 {
+    color: #2E74B5;
+    margin-bottom: 12px;
+}
+
+#estadisticas-hg h3 {
+    color: #219653;
+    margin-bottom: 12px;
+}
+
+#estadisticas-hg h4 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+#estado-busqueda-bb,
+#estado-busqueda-hg {
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+
+/* =====================================================
+   IDENTIFICAR LAS SOLUCIONES
+   ===================================================== */
+
+.solucion-bb {
+    color: #2E74B5;
+    font-weight: 600;
+}
+
+.solucion-hg {
+    color: #219653;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   BOTONES PARA VISUALIZAR LAS RUTAS
+   ===================================================== */
+
+.boton-solucion {
+    padding: 5px 12px;
+    font-size: 0.82rem;
+}
+
+.boton-bb {
+    background-color: #2E74B5;
+    color: white;
+}
+
+.boton-hg {
+    background-color: #219653;
+    color: white;
+}
+
+.boton-bb:hover {
+    background-color: #235e96;
+}
+
+.boton-hg:hover {
+    background-color: #19763f;
+}
+
+
+/* =====================================================
+   IDENTIFICAR LA RUTA QUE ESTAMOS VISUALIZANDO
+   ===================================================== */
+
+#algoritmo-ruta {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
