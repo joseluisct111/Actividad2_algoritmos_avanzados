@@ -1,6 +1,6 @@
 from time import perf_counter
 from functools import lru_cache
-
+from comun.pareto import actualizar_pareto, dominates
 from comun.geometria import euclidean
 from comun.conocer_rutas import evaluar_ruta
 
